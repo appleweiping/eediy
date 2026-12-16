@@ -1,152 +1,40 @@
-# EEDIY · EE 自学指南
+# EEDIY · 电子与计算机工程自学指南 (Electrical & Computer Engineering Self-Learning Guide)
 
-EEDIY is a bilingual, evidence-oriented learning navigator for Electrical Engineering. It connects prerequisites, open course resources, reproducible projects, and laboratory safety into routes that a self-learner can actually execute.
+**在线阅读 / Read Online:** [https://appleweiping.github.io/eediy/](https://appleweiping.github.io/eediy/)
 
-EEDIY 是一个面向电子工程学习者的双语、证据导向型学习导航。它把先修关系、公开课程资源、可复现项目与实验安全组织成能够真正执行的学习路线。
+受北大 [CS自学指南 (csdiy.wiki)](https://csdiy.wiki/) 启发，**EEDIY** 是一份纯手写、无八股套话的中英双语**电子与计算机工程（EE / ECE）自学指南**。
 
-## What this repository provides / 本仓库提供什么
+长期以来，很多同学觉得 CS 可以靠一台笔记本自学，而 EE 必须依赖昂贵的高校实验室和商业 EDA License（Cadence Virtuoso、Synopsys VCS/Design Compiler、万元示波器与频谱仪）。但随着 **SkyWater SKY130 开源工艺库、`xschem` + `ngspice`、`Verilator` + `Yosys` + `OpenROAD`（以及 TinyTapeout 开源流片）、`KiCad`、`GNU Radio`/RTL-SDR、`ROS 2`/Drake** 的成熟，个人学习者已经完全可以在一台普通电脑（配合百元级桌面测量工具）上，从拉扎维模拟 CMOS 放大器仿真一路做到 RTL-to-GDSII 数字芯片流片与闭环机器人控制。
 
-- Chinese and English learning entrances with matching core guidance / 中英文同构的核心指南
-- A staged global roadmap from foundations to specialization / 从基础到方向深化的分阶段全局路线
-- Course records that distinguish mainline, alternatives, and supplements / 区分主线、替代与补充资源的课程档案
-- Tool, safety, and project guides designed around reproducible evidence / 围绕可复现证据设计的工具、安全与项目指南
-- Client-side bilingual search, responsive navigation, and light/dark themes / 双语本地搜索、响应式导航与浅深色主题
+## 收录原则 / Selection Criteria
 
-The catalog is a map, not a degree, credential, laboratory authorization, or guarantee of third-party availability. Always follow the rules of your institution, laboratory, equipment manufacturer, and jurisdiction.
+1. **拒绝“无公开材料”的目录凑数**：只精选 **38 门**真正公开了完整讲义或授课视频、且自学者能够独立跑通作业/仿真/实验的世界顶尖高校神课（MIT、Stanford、UC Berkeley、ETH Zurich、Caltech、UCLA、Cornell、CU Boulder、Cambridge 等）。
+2. **专属开源 EDA 与桌面实验替代方案**：每门课都明确标注可替代商业闭源软件的开源仿真与工具链（例如用 `xschem + ngspice + SKY130` 跑通 `gm/Id` 现代模拟 IC 设计，用 `Verilator + OpenROAD` 跑通数字系统与芯片后端），并附带部分课程的实测开源实验代码仓库。
+3. **中英双语同构**：完整提供中文版（`/`）与英文版（`/en/`），纯 Markdown 维护，无 JSON 模板机器拼接。
 
-课程目录是一张地图，不代表学位、资质、实验授权，也不保证第三方资源永久可用。请始终遵守所在机构、实验室、设备制造商与当地法规的要求。
+## 涵盖板块 / Tracks
 
-## Information architecture / 信息架构
+- **必学工具与开源芯片栈**：`LTspice` / `xschem` + `ngspice` + `SKY130` 模拟 IC 流、`SystemVerilog` + `Verilator` + `OpenROAD` 数字流片流、`KiCad` PCB 与百元桌面仪器、`Python` / `GNU Radio` / `ROS 2`
+- **数学与物理基石**：MIT 18.06、MIT 18.03、MIT 6.041、Stanford EE 364A、MIT 8.02
+- **电路与电子学入门**：MIT 6.002、UCB EECS 16A/B、Georgia Tech ECE 2040、MIT 6.101
+- **微电子与模拟集成电路**：UCLA Razavi Electronics I/II、MIT 6.012、Caltech Hajimiri Analog Design、Stanford EE 214B (`gm/Id`)、UCB EE 140/240B
+- **数字逻辑与计算机体系结构**：ETHZ DDCA、Nand2Tetris、HDLBits、UCB CS 61C、MIT 6.004、Cornell ECE 4750
+- **数字 VLSI、FPGA 与开源流片**：MIT 6.111/6.205、Cornell ECE 5760、MIT 6.375、TinyTapeout & OpenLane
+- **嵌入式与信息物理系统**：Stanford CS 107E、UT Austin EE 319K、UCB EECS 149
+- **信号、通信与信息论**：MIT RES.6-007 & UCB EE 120、Stanford EE 261、MIT RES.6-008 & UCB EE 123、MIT 6.02/6.450、MacKay & MIT 6.050J
+- **控制理论与机器人**：Control Bootcamp & MIT 6.302、MIT 6.832 Underactuated Robotics、ETHZ AMR & ROS 2
+- **电磁、射频与电力电子**：MIT 6.013、UCLA Razavi RF & PySDR、CU Boulder ECEN 5797 Power Electronics
 
-```text
-docs/
-├── index.md                     # 中文首页
-├── getting-started.md           # 中文起步指南
-├── roadmap.md                   # 中文全局路线
-├── courses/                     # 生成的中文课程与方向页
-├── guides/                      # 中文工具、安全、项目指南
-├── en/                          # 英文镜像
-└── assets/                      # 原创品牌图、独立样式与渐进增强脚本
-```
-
-Course, track, and route pages are generated from reviewed structured records.
-Do not hand-edit `data/courses.json` or the generated catalog pages; update the
-appropriate authoritative layer and run the complete pipeline so both
-languages remain aligned.
-
-课程、方向与路线页由经过复核的结构化记录生成。请勿直接修改
-`data/courses.json` 或生成的目录页面；应更新对应的权威数据层并运行完整管线，
-以保持中英文一致。
-
-## Authoritative data flow / 权威数据流
-
-```text
-data/course_candidates.json + data/tracks.json + data/course_resources.json
-  候选课程 + 方向图 + 官方资源抓取证据
-        ↓  compile_courses.py
-compiled data/courses.json + data/project_templates.json
-  编译课程目录 + 可复现项目叠加层
-        ↓  apply_project_templates.py
-project-enriched courses + data/course_editorial.json
-  项目增强课程目录 + 双语编辑叠加层
-        ↓  apply_course_editorial.py
-canonical data/courses.json     canonical catalogue / 权威课程目录
-        ↓
-canonical data/courses.json + data/routes.json + data/mainline_audit.json
-  权威课程目录 + 路线及阶段语义 + 主线审计公开标注
-        ↓  generate_course_pages.py
-docs/courses + docs/routes + docs/en/...
-  generated bilingual Markdown / 生成的双语 Markdown
-        ↓  sync_navigation.py
-mkdocs.yml complete bilingual navigation / 完整双语导航
-
-data/mainline_audit.json ── validate_mainline_audit.py ──┐
-other validators and tests / 其他验证器与测试 ────────────┴─ release gate / 发布门禁
-```
-
-Each layer has one responsibility. The compiler joins course candidates, the
-track graph, and official-resource evidence into `data/courses.json`. Project
-templates and bilingual editorial records are then applied as overlays to that
-canonical catalogue. Routes and the canonical course records drive the
-bilingual page generator. The mainline audit never changes canonical course
-data: it supplies visible review annotations to generated pages while its
-validator remains an independent release gate. Link reachability is evidence,
-not a quality rating.
-
-每层只承担一种权威职责：编译器把候选课程、方向图和官方资源证据合并为
-`data/courses.json`；项目模板与双语编辑记录随后作为叠加层写入这份权威目录。
-路线数据与权威课程目录共同驱动双语页面生成。主线审计不改写权威课程数据，只向
-生成页面提供可见的复核标注，同时其验证器仍作为独立发布门禁。链接可达性只是
-证据，不等于教学质量。
-
-Run the maintenance pipeline in this order after changing authoritative data:
-
-修改权威数据后，请严格按以下顺序运行维护管线：
+## 本地构建与预览 / Local Preview
 
 ```bash
-python scripts/enrich_official_resources.py --validate-only
-python scripts/compile_courses.py
-python scripts/apply_project_templates.py
-python scripts/apply_course_editorial.py
-python scripts/validate_courses.py
-python scripts/validate_mainline_audit.py
-python scripts/validate_routes.py
-python scripts/generate_course_pages.py
-python scripts/sync_navigation.py --write
-python scripts/run_quality.py
-```
-
-## Local preview / 本地预览
-
-Python 3.12 is recommended.
-
-```bash
-python -m venv .venv
-python -m pip install --require-hashes -r requirements.lock
+pip install -r requirements.txt
 python -m mkdocs serve
+# 严格生产构建与质量测试
+python -m pytest -q
+python -m mkdocs build --strict --site-dir site
 ```
 
-The local address is printed by MkDocs after startup. Before proposing a
-change, run the complete maintenance pipeline above. Its final
-`run_quality.py` step performs dependency consistency checks, generated-data
-drift checks, tests, and the strict production build. MkDocs creates disposable
-output in `site/`; source content remains under `docs/`.
+## 许可 / License
 
-MkDocs 启动后会打印本地访问地址。提交修改前，请运行上方完整维护管线；最后的
-`run_quality.py` 会执行依赖一致性、生成数据漂移、测试与严格生产构建检查。
-MkDocs 的可丢弃产物位于 `site/`，源内容始终位于 `docs/`。
-
-## Contribution standard / 贡献标准
-
-A course recommendation must state prerequisites, learning outcomes, resource completeness, assessment evidence, tooling or hardware needs, access constraints, safety concerns, and the last verification date. “Good course” is not enough: another learner should be able to decide whether the course fits and know how to finish it.
-
-课程推荐必须说明先修要求、学习产出、资源完整度、考核证据、工具或硬件需求、访问限制、安全风险与最近核验日期。“这是一门好课”并不足够：另一位学习者应能据此判断是否适合，并知道如何完成。
-
-Use a provider-backed workload only when its traceable provider source is
-recorded. Otherwise, label the value as a maintainer estimate, state its basis,
-and require a two-week calibration before long-term planning. Route-level
-audience and outcome fields are separate from stage selection: each stage
-defines its course pool, ordered required courses and any complete path
-options, the counted elective pool and count where applicable, and specific
-bilingual, verifiable exit criteria. A stage must have required courses or path
-options; a path-options stage has no counted electives.
-
-只有在记录了可追溯的提供方来源时，才把工作量写作提供方数据；否则必须明确标注
-为维护者估算、说明估算依据，并要求学习者先用两周校准再制定长期计划。路线层的
-受众与目标和阶段选择规则相互独立：每个阶段定义课程池、有序必修课或完整路径
-选项、适用时的计数选修池与数量，以及具体、双语、可验证的退出条件。阶段必须
-包含必修课或路径选项；使用路径选项的阶段不再设置计数选修。
-
-Read the site’s contribution guide before opening a change. Keep factual claims traceable to primary course pages whenever possible, disclose conflicts of interest, and update both language versions together.
-
-## Original visual system / 原创视觉系统
-
-The visual language combines the EEDIY circuit-book mark with a CSS-only signal lattice, evidence cards, route rails, and safety states. The interface uses system fonts and local assets, so core reading, search, theme switching, and navigation do not depend on an analytics or font CDN. Decorative elements never carry information by themselves, and motion is disabled when the reader requests reduced motion.
-
-视觉语言以 EEDIY 的“电路与书页”标志为核心，配合纯 CSS 信号网格、证据卡片、路线轨道与安全状态。界面使用系统字体和本地资产，核心阅读、搜索、主题切换与导航不依赖统计或字体 CDN。装饰元素不单独承载信息，并尊重读者的“减少动态效果”偏好。
-
-## License / 许可
-
-Source code and site configuration are available under the [MIT License](LICENSE). Original editorial content is available under [CC BY 4.0](CONTENT_LICENSE.md). Linked courses, books, videos, software, trademarks, and other third-party materials remain under their respective owners’ terms.
-
-源代码与站点配置采用 [MIT License](LICENSE)；原创编辑内容采用 [CC BY 4.0](CONTENT_LICENSE.md)。链接到的课程、书籍、视频、软件、商标及其他第三方材料仍受各自权利人的条款约束。
+仓库配置与构建校验脚本采用 [MIT License](LICENSE)；原创课程评述与路线文档采用 [CC BY 4.0](CONTENT_LICENSE.md)。

@@ -1,183 +1,127 @@
+# EE 学习规划与路线图
+
+电子与计算机工程（EE / ECE）的知识树长得像一棵**粗壮树干 + 四大独立树冠**的橡树：大一到大二上半学期的**工程数学、电磁物理、电路分析、信号与系统、数字逻辑**是所有方向共享的共同语言；一旦跨过这五门地基课，模拟芯片设计、数字体系结构/VLSI、信号通信/控制机器人、嵌入式与电力电子便迅速分叉到截然不同的物理尺度与数学工具上。
+
+因此，最高效的自学策略绝不是“把所有课平铺刷一遍”，而是：**用 4–6 个月打穿公共核心底盘，随后立刻选定一条主修专精路线（Track A–D）纵深突破，并把开源 EDA / 仿真项目跑通。**
+
 ---
-title: 全局路线
-description: 以共同核心、方向试探和深度主线组织电子工程学习，不把课程堆叠误当成路线。
+
+## 全局先修依赖图
+
+```mermaid
+flowchart TD
+    subgraph Foundations["1. 数学与物理地基"]
+        M1806["MIT 18.06 线性代数"]
+        M1803["MIT 18.03 常微分方程"]
+        M6041["MIT 6.041 概率系统"]
+        M802["MIT 8.02 电磁学"]
+        EE364A["Stanford EE 364A 凸优化"]
+    end
+
+    subgraph Core["2. EE 四大公共主干"]
+        EE16["UCB EECS 16A/B 信息设备与系统"]
+        C6002["MIT 6.002 / GT ECE 2040 电路与电子"]
+        DDCA["ETHZ DDCA + HDLBits 数字逻辑与体系结构"]
+        SIG["MIT RES.6-007 & UCB EE 120 信号与系统"]
+    end
+
+    subgraph AnalogTrack["Track A: 模拟 / 射频芯片"]
+        LAB6101["MIT 6.101 模电实验"]
+        RAZAVI["UCLA Razavi 电子学 I/II & MIT 6.012 器件"]
+        HAJ["Caltech Hajimiri 模拟设计精髓"]
+        IC["Stanford EE 214B (gm/Id) & UCB EE 140/240B"]
+        RF["MIT 6.013 电磁场 → Razavi RF & PySDR"]
+    end
+
+    subgraph DigitalTrack["Track B: 数字系统 / 体系结构 / 流片"]
+        N2T["Nand2Tetris / MIT 6.004"]
+        ARCH["UCB CS 61C → Cornell ECE 4750"]
+        FPGA["MIT 6.111 & Cornell ECE 5760 FPGA SoC"]
+        ASIC["MIT 6.375 → TinyTapeout / OpenROAD 流片"]
+    end
+
+    subgraph SignalControlTrack["Track C: DSP / 通信 / 控制与机器人"]
+        FFT["Stanford EE 261 傅里叶 → UCB EE 123 DSP"]
+        COMMS["MIT 6.02/6.450 数字通信 & MacKay 信息论"]
+        CTRL["Control Bootcamp & MIT 6.302 反馈控制"]
+        ROBO["MIT 6.832 欠驱动机器人 & ETHZ AMR / ROS 2"]
+    end
+
+    subgraph EmbeddedPowerTrack["Track D: 嵌入式 / CPS / 电力电子"]
+        EMB["Stanford CS 107E 裸机 & UT EE 319K ARM"]
+        CPS["UCB EECS 149 信息物理系统"]
+        PWR["CU Boulder ECEN 5797 电力电子"]
+    end
+
+    M1806 --> EE16
+    M1803 --> C6002
+    M802 --> C6002
+    M1803 --> SIG
+    M1806 --> SIG
+    M1806 --> EE364A
+
+    C6002 --> LAB6101 --> RAZAVI --> HAJ --> IC
+    M802 --> RF
+    RAZAVI --> RF
+
+    DDCA --> N2T --> ARCH --> ASIC
+    DDCA --> FPGA --> ASIC
+
+    SIG --> FFT --> COMMS
+    M6041 --> COMMS
+    SIG --> CTRL --> ROBO
+    EE364A --> ROBO
+
+    DDCA --> EMB --> CPS
+    C6002 --> PWR
+    CTRL --> PWR
+```
+
 ---
 
-<div class="ee-language" markdown>
-[English version](en/roadmap.md)
-</div>
+## 阶段零：破冰起步（给零基础或跨专业同学的最小集）
 
-# 全局路线
+如果你来自纯软件背景或刚上大一，面对微积分、麦克斯韦方程组和密密麻麻的晶体管网表感到无从下手，推荐先走这条**最快建立正反馈的 4 门最小闭环**：
 
-这是一张**依赖图**，不是统一课表。时间范围按每周约 10 小时估算；已有基础者可以通过出口测试跳过阶段，时间较少者则延长周期。任何时候只维护一条主线和至多一条并行支线。
+1. **[MIT 18.06 线性代数](courses/math-physics/mit-1806.md)** + **[UCB EECS 16A/B 信息设备与系统](courses/circuits/ucb-ee16ab.md)**：伯克利用电容触摸屏、图像压缩重构、GPS 扩频相关定位和卡尔曼滤波小车，把枯燥的矩阵和基尔霍夫定律串成了看得见摸得着的 Python + 电路实验。
+2. **[Nand2Tetris](courses/digital-arch/nand2tetris.md)** → **[ETHZ DDCA](courses/digital-arch/ethz-ddca.md)** + **[HDLBits](courses/digital-arch/hdlbits.md)**：两周内打通“与非门 → ALU → RISC-V 流水线 CPU → 汇编与编译器”的全栈认知，再通过 HDLBits 养成真正的硬件并行时序思维（彻底戒掉把 Verilog 当 C 语言写的毛病）。
+3. **[MIT 6.002 电路与电子学](courses/circuits/mit-6002.md)**（配合 `LTspice`）：理解集总参数抽象（Lumped-Matter Discipline），看懂同一个 MOSFET 如何既能当数字开关又能当小信号模拟放大器。
 
-## 路线总览
+---
 
-<div class="ee-route">
-  <div class="ee-route__stage">
-    <div>
-      <h3>阶段零 · 工程语言（0–3 个月）</h3>
-      <p>代数、三角函数、复数、单变量微积分、单位与数量级；基础力学/电磁学；Python 或同等计算工具；Git 与可复现笔记。</p>
-    </div>
-  </div>
-  <div class="ee-route__stage">
-    <div>
-      <h3>阶段一 · 共同核心（3–12 个月）</h3>
-      <p>线性代数、微分方程、概率；电路与电子学；信号与系统；数字逻辑；仪器、仿真、编程和安全的低能量实验。</p>
-    </div>
-  </div>
-  <div class="ee-route__stage">
-    <div>
-      <h3>阶段二 · 方向试探（12–18 个月）</h3>
-      <p>用三个跨方向项目比较兴趣与能力：一个模拟/器件项目、一个数字/嵌入式项目、一个信号/控制/场项目。</p>
-    </div>
-  </div>
-  <div class="ee-route__stage">
-    <div>
-      <h3>阶段三 · 深度主线（18–30 个月）</h3>
-      <p>选择一到两个相邻方向，完成高级课程、工具链训练和至少一个经过设计评审的系统项目。</p>
-    </div>
-  </div>
-  <div class="ee-route__stage">
-    <div>
-      <h3>阶段四 · 综合与迁移（持续）</h3>
-      <p>把规格、模型、实现、验证、成本、安全和沟通整合为完整证据，并能把方法迁移到新的器件、平台或问题。</p>
-    </div>
-  </div>
-</div>
+## 四大专精方向路线详解
 
-## 阶段零：工程语言（0–3 个月）
+### Track A：模拟、混合信号与射频集成电路 (Analog / AMS / RF IC)
 
-### 学习内容
+这是芯片设计里最讲究物理直觉与工程折中（Noise–Power–Speed–Linearity 八边形博弈）的硬核路线：
 
-- 数学：函数、方程、三角函数、复数、导数与积分、向量直观。
-- 物理：力、能量、场、电势、电流和基本波动概念。
-- 计算：脚本、数组、画图、数值误差、版本控制。
-- 工程习惯：单位、有效数字、数量级估算、数据来源和假设记录。
+1. **电路与分立元件手感**：[MIT 6.002](courses/circuits/mit-6002.md)（或基本功扎实的 [Georgia Tech ECE 2040](courses/circuits/gt-linear-circuits.md)）→ [MIT 6.101 模拟电子实验](courses/circuits/mit-6101.md)（在 `LTspice` 里亲手调通偏置、运放反馈稳定性和开关电源）。
+2. **晶体管物理与拉扎维基本功**：同步推进 [MIT 6.012 微电子器件](courses/analog-ic/mit-6012.md) 与 **[UCLA Razavi 电子学 I & II](courses/analog-ic/ucla-razavi-electronics.md)**（拉扎维本尊黑板手推共源/共栅/共漏、Cascode、差分对、电流镜与频率响应，必刷神课）。
+3. **大师高阶直觉与现代纳米 CMOS 设计**：看 **[Caltech Hajimiri 模拟设计](courses/analog-ic/caltech-hajimiri-analog.md)** 掌握时间常数法（ZVT/TTC）与噪声物理本质；随后进入 **[Stanford EE 214B ($g_m/I_D$ 现代模拟 IC)](courses/analog-ic/stanford-ee214b.md)** 与 **[UCB EE 140 / 240B](courses/analog-ic/ucb-ee140-240.md)**——彻底告别在 130nm 以下早已失效的手算平方律公式，结合本指南的 **[xschem + ngspice + SKY130 工具教程](tools/analog-spice-sky130.md)** 完成真实工艺角下的 OTA、带隙基准与高速比较器设计。
+4. **向高频与射频延伸**：补齐 [MIT 6.013 电磁场与传输线](courses/em-rf-power/mit-6013.md)，进入 **[UCLA Razavi RF Microelectronics & PySDR](courses/em-rf-power/razavi-rf-pysdr.md)**，打通噪声系数、IIP3 线性度、LNA、混频器与锁相环（PLL）。
 
-### 出口标准
+### Track B：数字系统、计算机体系结构与开源数字芯片 (Digital / Architecture / VLSI)
 
-你可以跳过本阶段，只要能独立：
+适合热爱 CPU 微架构、硬件加速器（AI/图形/密码学加速）、FPGA SoC 与数字后端（RTL-to-GDSII）的学习者：
 
-1. 用相量或复数表达一个正弦量，并在直角坐标与极坐标间转换；
-2. 对一阶动态方程解释稳态、时间常数和初始条件；
-3. 写脚本读取数据、画带单位的图并说明数值误差来源；
-4. 对一个简单系统做数量级估算，发现明显不合理的答案。
+1. **数字逻辑与 Verilog 基本功**：[ETHZ DDCA (Onur Mutlu)](courses/digital-arch/ethz-ddca.md) + [HDLBits 在线刷题](courses/digital-arch/hdlbits.md)（建立坚实的组合/时序逻辑、建立保持时间与有限状态机功底）。
+2. **RISC-V 微架构进阶三连**：先刷 [UCB CS 61C](courses/digital-arch/ucb-cs61c.md) 或 [MIT 6.004](courses/digital-arch/mit-6004.md) 亲手搭出带数据旁路转发的五级流水线 RISC-V 核；接着强烈推荐 **[Cornell ECE 4750](courses/digital-arch/cornell-ece4750.md)**——这是全网极少数系统讲授工业级模块化 RTL 验证（测试向量、断言、流水线—Cache—多核片上网络全链路联调）的宝藏课。
+3. **FPGA 复杂系统实战**：通过 [MIT 6.111 / 6.205](courses/vlsi-fpga/mit-6111.md) 攻克跨时钟域（CDC）、AXI 流式握手机制与片上 BRAM 时序收敛；再用 [Cornell ECE 5760](courses/vlsi-fpga/cornell-ece5760.md) 体验定点硬件加速器的极致吞吐设计。
+4. **高层次综合与真实流片**：学习 [MIT 6.375 复杂数字系统](courses/vlsi-fpga/mit-6375.md) 的 PPA（功耗、性能、面积）权衡思想，最后跟着 **[TinyTapeout & OpenLane](courses/vlsi-fpga/tinytapeout-openlane.md)** 与 **[OpenROAD 数字流片工具指南](tools/digital-rtl-openroad.md)**，用 `Yosys + OpenROAD + KLayout` 把你的 Verilog 跑成通过 DRC/LVS 与静态时序分析（OpenSTA）的 GDSII 版图。
 
-## 阶段一：共同核心（3–12 个月） { #shared-core }
+### Track C：信号处理、现代通信、优化与机器人控制 (Signals / Comms / Control / Robotics)
 
-共同核心不是所有方向都学到同样深，而是建立可互操作的概念与工具。
+这是数学味最浓、与现代机器学习和具身智能（Embodied AI）交叉最紧密的路线：
 
-| 模块 | 应掌握的核心 | 最小实践 |
-| --- | --- | --- |
-| 数学与概率 | 线性系统、特征值、卷积、随机变量、估计直觉 | 用数值实验检查解析结果 |
-| 电路与电子 | KCL/KVL、等效、频率响应、二极管/晶体管、运放 | 仿真并测量一个滤波或放大电路 |
-| 信号与系统 | LTI、傅里叶/拉普拉斯、采样、噪声 | 从一段真实数据提取频谱并讨论混叠 |
-| 数字逻辑 | 组合/时序逻辑、状态机、时钟与亚稳态意识 | 写测试平台验证一个状态机 |
-| 编程与计算 | C 或同类底层语言、Python、调试、自动化 | 让代码重建图表并通过最小测试 |
-| 测量与安全 | 仪器输入、接地、误差、额定值、断电检查 | 写预测—测量—差异分析报告 |
+1. **数学双翼**：除了 [18.06 线性代数](courses/math-physics/mit-1806.md) 与 [18.03 微分方程](courses/math-physics/mit-1803.md)，必须拿下 [MIT 6.041 概率系统](courses/math-physics/mit-6041.md) 与 **[Stanford EE 364A 凸优化 (Stephen Boyd)](courses/math-physics/stanford-ee364a.md)**——现代波束成形、压缩感知、MPC 轨迹规划本质上全都在解凸优化或序列凸规划。
+2. **信号与 DSP 主干**：[MIT RES.6-007 & UCB EE 120 信号与系统](courses/signals-comms/mit-res6007.md) → [Stanford EE 261 傅里叶变换](courses/signals-comms/stanford-ee261.md)（把对偶性、冲击串采样和二维频谱讲得如艺术品一般透彻）→ **[MIT RES.6-008 & UCB EE 123 数字信号处理](courses/signals-comms/mit-res6008-ee123.md)**（用百元 RTL-SDR 接收真实无线电信号并用 Python 实时解调 FM 广播与数字信标）。
+3. **数字通信与信息论分支**：[MIT 6.02 & 6.450 数字通信](courses/signals-comms/mit-602-6450.md)（码间串扰、眼图、匹配滤波、QAM 与维特比译码）+ **[MacKay 信息论与编码推理](courses/signals-comms/mackay-itila.md)**（手写算术编码与 LDPC 因子图置信传播译码）。
+4. **现代控制与机器人分支**：[Control Bootcamp & MIT 6.302](courses/control-robotics/brunton-control-6302.md)（打通经典频域环路整形与现代状态空间 LQR/Kalman）→ **[MIT 6.832 欠驱动机器人 (Russ Tedrake)](courses/control-robotics/mit-6832.md)**（在开源 Drake 引擎里实现倒立摆摆起、李雅普诺夫稳定域验证与轨迹优化）→ **[ETHZ 自主移动机器人 & ROS 2](courses/control-robotics/ethz-amr-ros2.md)**（里程计、EKF/粒子滤波 SLAM 与运动规划）。
 
-### 出口标准
+### Track D：嵌入式系统、信息物理系统与电力电子 (Embedded / CPS / Power Electronics)
 
-- 能从物理假设建立一个线性模型，并说明何时失效；
-- 能把理论预测、仿真与测量放在同一张带单位的图上；
-- 能阅读基本原理图、数据手册与时序图；
-- 能写一个有测试、版本与复现说明的小型程序或 HDL 模块；
-- 遇到不明确的实验风险时会停止，而不是尝试“先接上看看”。
+适合想亲手造出物理世界可靠运转的飞控、电机驱动、电源变换器与物联网终端的工程师：
 
-## 阶段二：方向试探（12–18 个月） { #direction-sampling }
-
-每个试探项目控制在 4–6 周，重点比较工作方式，不追求方向内的最高难度。
-
-1. **连续世界：**传感器前端、音频滤波或低压电源的仿真与测量。观察你是否喜欢器件、噪声和仪器细节。
-2. **离散系统：**FPGA 状态机、微控制器数据采集或简单实时协议。观察你是否喜欢时序、接口和调试。
-3. **模型与算法：**滤波、通信链路、闭环控制或电磁场仿真。观察你是否喜欢数学模型、优化与系统行为。
-
-每个项目都使用同一套[项目证据包](guides/projects.md#project-evidence-package)，最后比较：
-
-- 你愿意主动追查哪类失败？
-- 哪类抽象让你兴奋，哪类细节让你持续消耗？
-- 你当前能获得哪些硬件、导师、实验室或数据？
-- 目标研究/岗位真正要求哪些证据，而不是哪些课程名？
-
-## 阶段三：方向深度（18–30 个月）
-
-### 电路、器件与集成系统
-
-`微电子器件 → 模拟/数字集成电路 → 反馈与噪声 → 版图/工艺约束 → 芯片或板级验证`
-
-需要加强：半导体物理、非线性电路、小信号模型、统计偏差、热与可靠性。项目应包含角落条件、误差预算和设计权衡，而不仅是典型仿真截图。
-
-### 数字系统、FPGA 与体系结构
-
-`逻辑设计 → HDL 与验证 → 计算机组成 → FPGA 工具链 → 接口/加速器/处理器`
-
-需要加强：同步设计、跨时钟域、存储层次、协议、验证覆盖率和时序收敛。项目应有自检测试平台、资源/时序报告和故障注入。
-
-### 嵌入式、PCB 与实时系统
-
-`C 与调试 → MCU 外设 → 总线与驱动 → RTOS/实时分析 → PCB 与系统验证`
-
-需要加强：数据手册阅读、中断与并发、功耗、EMC 意识、板级完整性和可制造性。项目应保留接口契约、逻辑分析记录与硬件版本。
-
-### 信号、DSP 与通信
-
-`信号与系统 → 概率与随机过程 → 数字信号处理 → 检测/估计 → 通信系统`
-
-需要加强：采样、谱分析、滤波器、噪声模型、链路预算与统计验证。项目应报告数据集、基线、置信区间或误差分布，避免只展示“看起来不错”的波形。
-
-### 控制、机器人与自治系统
-
-`动力学建模 → 线性控制 → 状态空间 → 估计 → 非线性/最优/机器人系统`
-
-需要加强：可控/可观、稳定性、系统辨识、传感与执行器限制。先在仿真和低能量装置上验证，再考虑运动范围大或能量高的平台。
-
-### 电磁场、射频与光子
-
-`电磁场 → 传输线/波导 → 微波网络或光学 → 天线/光子器件 → 测量与校准`
-
-需要加强：多变量微积分、边界条件、复数场、散射参数、数值场方法。涉及射频功率、激光或高压时，必须在合格设施与监督下进行。
-
-### 电力、能源与电机
-
-`电路与电磁 → 电机/变压器 → 电力电子 → 控制与电网 → 保护/热/可靠性`
-
-需要加强：开关系统、磁性器件、热设计、绝缘、故障能量和保护。自学阶段优先仿真与隔离的低能量教学硬件，禁止把市电作为入门实验材料。
-
-### 半导体制造、微系统与仪器
-
-`材料/器件 → 工艺与统计 → 传感/微系统 → 测量链 → 可靠性与校准`
-
-需要加强：固体物理、化学与材料、洁净工艺、统计过程控制、计量学。实际制造、真空、高温、化学品或辐射设备必须依托获准实验室。
-
-## 阶段四：综合项目
-
-综合项目应同时包含以下接口：
-
-- **需求：**用户、场景、可测验收标准和明确非目标；
-- **模型：**假设、参数来源、灵敏度与失效范围；
-- **实现：**原理图/代码/HDL/机械或工艺文件与版本；
-- **验证：**基准、测试矩阵、原始数据、误差与不确定度；
-- **工程约束：**成本、功耗、尺寸、可维护性、许可与供应风险；
-- **安全：**危害识别、能量边界、停止条件与监督责任；
-- **沟通：**一页摘要、完整报告、复现说明和设计评审记录。
-
-## 怎样调整路线
-
-### 如果目标是科研
-
-尽早加入数学推导、论文复现和不确定度分析。选择一个窄问题做深入文献追踪，并把“无法复现”视为有效结果；不要用堆叠概览课程替代研究方法训练。
-
-### 如果目标是就业
-
-从 5–10 个真实岗位描述提取重复能力，建立“要求—证据”矩阵。优先补工具链、调试、测试与协作记录，但不能跳过会限制长期判断力的核心理论。
-
-### 如果正在读 EE 专业
-
-把本路线当作课程之间的接口层：为校内课补公开讲解、答案反馈和项目；为自学内容寻找实验室、安全培训和同伴评审。不要为了赶路线牺牲现有课程的深度。
-
-### 如果只有软件环境
-
-仍可完成模型、仿真、公开数据、HDL 验证和控制算法等大量主线内容。把硬件实验标为“待验证”，明确仿真未覆盖的寄生、噪声、量化、热和制造差异，未来再补测量闭环。
-
-下一步：在[课程导航](courses/index.md)中选择与你当前阶段匹配的一门主线，而不是选择最多的课程。
+1. **彻底剥离黑盒库函数的裸机功底**：强烈建议先刷 **[Stanford CS 107E](courses/embedded/stanford-cs107e.md)**——不靠任何操作系统、不调任何臃肿的官方 HAL 库，直接翻芯片手册写链接脚本、配寄存器、写中断驱动与图形终端；再配合 **[UT Austin EE 319K](courses/embedded/utaustin-ee319k.md)** 掌握 ARM Cortex-M 上的 ADC/DAC 采样、定时器中断与实时多任务调度。
+2. **硬实时与形式化系统视角**：进修 **[UCB EECS 149 信息物理系统](courses/embedded/ucb-eecs149.md)**，理解连续物理动力学与离散软件状态机耦合时的延迟抖动、优先级反转（Priority Inversion）与时序逻辑形式化验证。
+3. **能量转换与硬件制板闭环**：配合 **[KiCad PCB 与桌面硬件指南](tools/pcb-bench-embedded.md)** 掌握四层板原理图、功率回路布局与信号完整性；深入 **[CU Boulder ECEN 5797 电力电子学 (Robert Erickson)](courses/em-rf-power/cuboulder-power-electronics.md)**，在 `LTspice` 里完成 Buck / Boost / Flyback 开关电源的伏秒平衡推导、状态空间平均小信号建模与闭环补偿器设计。

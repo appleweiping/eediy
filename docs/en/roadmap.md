@@ -1,183 +1,127 @@
+# EE Learning Roadmap
+
+The Electrical & Computer Engineering (EE / ECE) curriculum looks like **one thick trunk branching into four distinct canopies**. The first three semesters—**Linear Algebra, Differential Equations & Probability, Electromagnetism, Circuits, Signals & Systems, and Digital Logic**—form a shared mathematical and physical vocabulary. Past that trunk, Analog/RF IC design, Computer Architecture & VLSI, DSP/Communications/Robotics, and Embedded/Power systems diverge rapidly across physical scales and toolchains.
+
+The highest-leverage self-study strategy is therefore **never** grinding all 38 courses sequentially. Instead: **spend 4–6 months locking down the shared core trunk, then immediately pick one primary specialization track (Track A–D) and build verified simulation or silicon/hardware artifacts all the way to the top.**
+
 ---
-title: Global Roadmap
-description: Organize EE learning around a shared core, direction sampling, and depth tracks instead of course accumulation.
+
+## Global Prerequisite & Track Graph
+
+```mermaid
+flowchart TD
+    subgraph Foundations["1. Math & Physics Foundations"]
+        M1806["MIT 18.06 Linear Algebra"]
+        M1803["MIT 18.03 Differential Equations"]
+        M6041["MIT 6.041 Probabilistic Systems"]
+        M802["MIT 8.02 Electricity & Magnetism"]
+        EE364A["Stanford EE 364A Convex Optimization"]
+    end
+
+    subgraph Core["2. Shared EE Core Trunk"]
+        EE16["UCB EECS 16A/B Info Devices & Systems"]
+        C6002["MIT 6.002 / GT ECE 2040 Circuits"]
+        DDCA["ETHZ DDCA + HDLBits Digital Design"]
+        SIG["MIT RES.6-007 & UCB EE 120 Signals & Systems"]
+    end
+
+    subgraph AnalogTrack["Track A: Analog, AMS & RF IC"]
+        LAB6101["MIT 6.101 Analog Lab"]
+        RAZAVI["UCLA Razavi Electronics I/II & MIT 6.012"]
+        HAJ["Caltech Hajimiri Analog Design"]
+        IC["Stanford EE 214B (gm/Id) & UCB EE 140/240B"]
+        RF["MIT 6.013 EM → Razavi RF & PySDR"]
+    end
+
+    subgraph DigitalTrack["Track B: Digital Systems, Arch & VLSI"]
+        N2T["Nand2Tetris / MIT 6.004"]
+        ARCH["UCB CS 61C → Cornell ECE 4750"]
+        FPGA["MIT 6.111 & Cornell ECE 5760 FPGA SoC"]
+        ASIC["MIT 6.375 → TinyTapeout / OpenROAD Silicon"]
+    end
+
+    subgraph SignalControlTrack["Track C: DSP, Comms, Control & Robotics"]
+        FFT["Stanford EE 261 Fourier → UCB EE 123 DSP"]
+        COMMS["MIT 6.02/6.450 Digital Comms & MacKay ITILA"]
+        CTRL["Control Bootcamp & MIT 6.302 Feedback Control"]
+        ROBO["MIT 6.832 Underactuated Robotics & ETHZ AMR"]
+    end
+
+    subgraph EmbeddedPowerTrack["Track D: Embedded, CPS & Power Electronics"]
+        EMB["Stanford CS 107E Bare-Metal & UT EE 319K ARM"]
+        CPS["UCB EECS 149 Cyber-Physical Systems"]
+        PWR["CU Boulder ECEN 5797 Power Electronics"]
+    end
+
+    M1806 --> EE16
+    M1803 --> C6002
+    M802 --> C6002
+    M1803 --> SIG
+    M1806 --> SIG
+    M1806 --> EE364A
+
+    C6002 --> LAB6101 --> RAZAVI --> HAJ --> IC
+    M802 --> RF
+    RAZAVI --> RF
+
+    DDCA --> N2T --> ARCH --> ASIC
+    DDCA --> FPGA --> ASIC
+
+    SIG --> FFT --> COMMS
+    M6041 --> COMMS
+    SIG --> CTRL --> ROBO
+    EE364A --> ROBO
+
+    DDCA --> EMB --> CPS
+    C6002 --> PWR
+    CTRL --> PWR
+```
+
 ---
 
-<div class="ee-language" markdown>
-[简体中文](../roadmap.md)
-</div>
+## Stage 0: Fast-Start Bootstrap (For Beginners & CS Crossover Learners)
 
-# Global Roadmap
+If you are coming from pure software or starting freshman year, jumping straight into transistor small-signal meshes or partial differential wave equations kills momentum. Start with this **4-course fast-feedback bootstrap**:
 
-This is a **dependency graph**, not a universal syllabus. Time ranges assume roughly ten hours per week. Use the exit checks to skip material you already command, and extend the calendar if you have less time. Maintain one mainline and at most one parallel prerequisite at any moment.
+1. **[MIT 18.06 Linear Algebra](courses/math-physics/mit-1806.md)** + **[UCB EECS 16A/B](courses/circuits/ucb-ee16ab.md)**: Berkeley connects subspaces, least squares, circuits, op-amps, GPS correlation, and state-space LQR control through hands-on capacitive touchscreens, compressive imaging, and acoustic localization labs in Python.
+2. **[Nand2Tetris](courses/digital-arch/nand2tetris.md)** → **[ETHZ DDCA](courses/digital-arch/ethz-ddca.md)** + **[HDLBits](courses/digital-arch/hdlbits.md)**: Demystify how Boolean gates build an ALU, CPU, assembler, and compiler in two weeks, then immediately drill real synchronous Verilog timing and finite-state machines on HDLBits so you stop writing HDL like sequential C.
+3. **[MIT 6.002 Circuits and Electronics](courses/circuits/mit-6002.md)** (with `LTspice`): Master the lumped-matter discipline and see how the exact same MOSFET acts as a digital logic switch under large signals and an analog amplifier under small perturbations.
 
-## Route overview
+---
 
-<div class="ee-route">
-  <div class="ee-route__stage">
-    <div>
-      <h3>Stage 0 · Engineering language (months 0–3)</h3>
-      <p>Algebra, trigonometry, complex numbers, single-variable calculus, units, and estimation; basic mechanics and electromagnetism; Python or an equivalent computational tool; Git and reproducible notes.</p>
-    </div>
-  </div>
-  <div class="ee-route__stage">
-    <div>
-      <h3>Stage 1 · Shared core (months 3–12)</h3>
-      <p>Linear algebra, differential equations, probability; circuits and electronics; signals and systems; digital logic; instruments, simulation, programming, and safe low-energy experimentation.</p>
-    </div>
-  </div>
-  <div class="ee-route__stage">
-    <div>
-      <h3>Stage 2 · Explore directions (months 12–18)</h3>
-      <p>Compare three cross-direction projects: one analog/device project, one digital/embedded project, and one signal/control/field project.</p>
-    </div>
-  </div>
-  <div class="ee-route__stage">
-    <div>
-      <h3>Stage 3 · Depth track (months 18–30)</h3>
-      <p>Choose one or two adjacent directions. Complete advanced study, toolchain practice, and at least one system project with a documented design review.</p>
-    </div>
-  </div>
-  <div class="ee-route__stage">
-    <div>
-      <h3>Stage 4 · Integration and transfer (ongoing)</h3>
-      <p>Integrate specification, modeling, implementation, verification, cost, safety, and communication—and transfer the method to a new device, platform, or problem.</p>
-    </div>
-  </div>
-</div>
+## Four Specialization Tracks in Detail
 
-## Stage 0: engineering language (months 0–3)
+### Track A: Analog, Mixed-Signal & RF Integrated Circuits
 
-### Content
+The classic octagon-trade-off discipline balancing noise, linearity, bandwidth, gain, supply headroom, power, area, and PVT variation:
 
-- Mathematics: functions, equations, trigonometry, complex numbers, derivatives, integrals, and vector intuition.
-- Physics: force, energy, fields, potential, current, and basic waves.
-- Computing: scripts, arrays, plots, numerical error, and version control.
-- Engineering habits: units, significant figures, order-of-magnitude estimates, sources, and assumptions.
+1. **Circuit Analysis & Bench Intuition**: [MIT 6.002](courses/circuits/mit-6002.md) (or [Georgia Tech ECE 2040](courses/circuits/gt-linear-circuits.md) for systematic nodal/phasor drill) → [MIT 6.101 Analog Electronics Lab](courses/circuits/mit-6101.md) (verify biasing, op-amp loop stability, and discrete regulators in `LTspice`).
+2. **Device Physics & Razavi Core**: Pair [MIT 6.012 Microelectronic Devices](courses/analog-ic/mit-6012.md) with **[UCLA Razavi Electronics I & II](courses/analog-ic/ucla-razavi-electronics.md)**—Razavi's chalkboard derivations of CS/CG/CD stages, cascodes, differential pairs, current mirrors, and pole-splitting compensation remain unmatched.
+3. **Time-Constant Mastery & Nanoscale CMOS Sizing**: Study **[Caltech Hajimiri Analog Circuit Design](courses/analog-ic/caltech-hajimiri-analog.md)** for Zero-Value/Transfer Time Constants (ZVT/TTC) and physical noise analysis; then advance to **[Stanford EE 214B ($g_m/I_D$ Sizing)](courses/analog-ic/stanford-ee214b.md)** and **[UCB EE 140 / 240B](courses/analog-ic/ucb-ee140-240.md)**. Replace obsolete square-law hand equations with BSIM4 lookup-table design using our **[SPICE & SKY130 Open Analog IC Guide](tools/analog-spice-sky130.md)**.
+4. **High-Frequency & RF Extension**: Add [MIT 6.013 Electromagnetics](courses/em-rf-power/mit-6013.md) (transmission lines and Smith charts) and **[UCLA Razavi RF Microelectronics & PySDR](courses/em-rf-power/razavi-rf-pysdr.md)** covering Friis noise figure, IIP3, LNAs, mixers, and PLLs.
 
-### Exit check
+### Track B: Digital Systems, Computer Architecture & Open-Source Silicon
 
-Skip this stage if you can independently:
+Built for learners targeting CPU/GPU microarchitecture, AI/DSP hardware accelerators, FPGA SoCs, and RTL-to-GDSII physical implementation:
 
-1. express a sinusoid with phasors or complex numbers and convert rectangular/polar forms;
-2. explain steady state, a time constant, and an initial condition in a first-order dynamic equation;
-3. write a script that loads data, plots with units, and identifies numerical error sources;
-4. estimate the scale of a simple system and catch an obviously unreasonable answer.
+1. **Synchronous RTL Foundations**: [ETHZ DDCA (Onur Mutlu)](courses/digital-arch/ethz-ddca.md) + [HDLBits](courses/digital-arch/hdlbits.md) for setup/hold timing, metastability, and FSM synthesis discipline.
+2. **RISC-V Microarchitecture & Verification**: Build a hazard-forwarding 5-stage RISC-V pipeline in [UCB CS 61C](courses/digital-arch/ucb-cs61c.md) or [MIT 6.004](courses/digital-arch/mit-6004.md), then level up to **[Cornell ECE 4750](courses/digital-arch/cornell-ece4750.md)** to learn industrial modular RTL verification, non-blocking caches, and multicore ring interconnects.
+3. **FPGA Systems & Hardware Acceleration**: Master clock-domain crossing (CDC), AXI-Stream backpressure, and BRAM timing closure in [MIT 6.111 / 6.205](courses/vlsi-fpga/mit-6111.md), followed by fixed-point DSP/physics hardware accelerators in [Cornell ECE 5760](courses/vlsi-fpga/cornell-ece5760.md).
+4. **Complex ASICs & Real Tape-Out**: Study guarded atomic actions and PPA exploration in [MIT 6.375](courses/vlsi-fpga/mit-6375.md), then execute **[TinyTapeout & OpenLane](courses/vlsi-fpga/tinytapeout-openlane.md)** alongside our **[OpenROAD ASIC Flow Guide](tools/digital-rtl-openroad.md)** to push your Verilog through `Yosys`, `OpenROAD`, `OpenSTA`, and `KLayout` DRC/LVS to real SKY130 silicon.
 
-## Stage 1: shared core (months 3–12) { #shared-core }
+### Track C: Signal Processing, Communications, Optimization & Robotics
 
-The shared core does not mean equal depth in every subject. It creates interoperable concepts and tools.
+The mathematically deepest branch of ECE, forming the backbone of wireless systems, medical imaging, and embodied robotics:
 
-| Module | Essential command | Minimum practice |
-| --- | --- | --- |
-| Mathematics and probability | Linear systems, eigenvalues, convolution, random variables, estimation intuition | Use a numerical experiment to check an analytic result |
-| Circuits and electronics | KCL/KVL, equivalents, frequency response, diode/transistor, op-amp | Simulate and measure a filter or amplifier |
-| Signals and systems | LTI, Fourier/Laplace, sampling, noise | Extract a spectrum from real data and discuss aliasing |
-| Digital logic | Combinational/sequential logic, state machines, clock and metastability awareness | Verify a state machine with a testbench |
-| Programming and computation | C or another low-level language, Python, debugging, automation | Rebuild plots from code and pass minimal tests |
-| Measurement and safety | Instrument input, grounding, uncertainty, ratings, de-energized checks | Write a prediction–measurement–difference report |
+1. **Mathematical Pillars**: Pair [MIT 18.06](courses/math-physics/mit-1806.md) and [MIT 18.03](courses/math-physics/mit-1803.md) with [MIT 6.041 Probabilistic Systems](courses/math-physics/mit-6041.md) and **[Stanford EE 364A Convex Optimization (Stephen Boyd)](courses/math-physics/stanford-ee364a.md)**—modern array beamforming, compressed sensing, and model-predictive control all reduce to convex optimization.
+2. **Signals & Real-World DSP**: [MIT RES.6-007 & UCB EE 120](courses/signals-comms/mit-res6007.md) → [Stanford EE 261 Fourier Transform](courses/signals-comms/stanford-ee261.md) → **[MIT RES.6-008 & UCB EE 123 DSP](courses/signals-comms/mit-res6008-ee123.md)** (capturing live RF spectrum with a $30 RTL-SDR dongle and demodulating FM/APRS packets in Python).
+3. **Digital Communications & Information Theory**: [MIT 6.02 & 6.450 Digital Communications](courses/signals-comms/mit-602-6450.md) (Nyquist pulse shaping, matched filtering, QAM carrier recovery, Viterbi decoding) + **[MacKay Information Theory (MIT 6.050J)](courses/signals-comms/mackay-itila.md)** (entropy, arithmetic coding, Blahut-Arimoto capacity, and LDPC belief propagation).
+4. **Feedback Control & Robotics**: [Control Bootcamp & MIT 6.302](courses/control-robotics/brunton-control-6302.md) (Bode/Nyquist loop shaping + state-space LQR/Kalman) → **[MIT 6.832 Underactuated Robotics (Russ Tedrake)](courses/control-robotics/mit-6832.md)** (Lyapunov verification, direct collocation, and MPC in `Drake`) → **[ETHZ Autonomous Mobile Robots & ROS 2](courses/control-robotics/ethz-amr-ros2.md)** (odometry, EKF/particle-filter SLAM, and motion planning).
 
-### Exit check
+### Track D: Embedded Systems, Cyber-Physical Systems & Power Electronics
 
-- Build a linear model from physical assumptions and identify when it fails.
-- Put theory, simulation, and measurement on one plot with units.
-- Read a basic schematic, data sheet, and timing diagram.
-- Deliver a small tested, versioned, reproducible program or HDL module.
-- Stop when an experimental risk is unclear instead of “trying the connection.”
+For builders who want deterministic firmware, motor drives, switching power converters, and custom multi-layer PCBs interacting reliably with the physical world:
 
-## Stage 2: explore directions (months 12–18) { #direction-sampling }
-
-Keep each trial project to four to six weeks. Compare working styles rather than chasing advanced difficulty:
-
-1. **Continuous world:** sensor front end, audio filter, or bounded low-voltage supply analysis. Notice whether devices, noise, and instrument detail engage you.
-2. **Discrete systems:** FPGA state machine, microcontroller data acquisition, or a simple real-time protocol. Notice whether timing, interfaces, and debugging engage you.
-3. **Models and algorithms:** filtering, a communication link, closed-loop control, or an electromagnetic simulation. Notice whether mathematical models and system behavior engage you.
-
-Use the same [project evidence package](guides/projects.md#project-evidence-package) for each, then compare:
-
-- Which kind of failure do you investigate voluntarily?
-- Which abstractions energize you, and which details create sustained friction?
-- What hardware, mentors, laboratories, or datasets can you realistically access?
-- What evidence does the target research area or role require—not which course names?
-
-## Stage 3: direction depth (months 18–30)
-
-### Circuits, devices, and integrated systems
-
-`Microelectronic devices → analog/digital ICs → feedback and noise → layout/process constraints → chip- or board-level validation`
-
-Strengthen semiconductor physics, nonlinear circuits, small-signal models, statistical variation, thermal behavior, and reliability. Evidence should include corner conditions, an error budget, and design tradeoffs—not only a nominal simulation screenshot.
-
-### Digital systems, FPGA, and architecture
-
-`Logic design → HDL and verification → computer organization → FPGA toolchain → interface/accelerator/processor`
-
-Strengthen synchronous design, clock-domain crossing, memory hierarchy, protocols, verification coverage, and timing closure. Evidence should include a self-checking bench, resource/timing reports, and fault cases.
-
-### Embedded, PCB, and real-time systems
-
-`C and debugging → MCU peripherals → buses and drivers → RTOS/real-time analysis → PCB and system validation`
-
-Strengthen data-sheet reading, interrupts and concurrency, power, EMC awareness, board integrity, and manufacturability. Preserve interface contracts, logic-analyzer traces, and hardware revisions.
-
-### Signals, DSP, and communications
-
-`Signals and systems → probability/random processes → DSP → detection/estimation → communication systems`
-
-Strengthen sampling, spectral analysis, filters, noise models, link budgets, and statistical validation. Report datasets, baselines, confidence or error distributions—not only attractive waveforms.
-
-### Control, robotics, and autonomous systems
-
-`Dynamic modeling → linear control → state space → estimation → nonlinear/optimal/robotic systems`
-
-Strengthen controllability/observability, stability, identification, and actuator/sensor limits. Validate in simulation and on bounded low-energy plants before considering large-motion or high-energy platforms.
-
-### Electromagnetics, RF, and photonics
-
-`Electromagnetic fields → transmission lines/waveguides → microwave networks or optics → antennas/photonic devices → measurement and calibration`
-
-Strengthen multivariable calculus, boundary conditions, complex fields, scattering parameters, and numerical field methods. RF power, lasers, or high voltage require qualified facilities and supervision.
-
-### Power, energy, and machines
-
-`Circuits and electromagnetism → machines/transformers → power electronics → control and grids → protection/thermal/reliability`
-
-Strengthen switched systems, magnetics, thermal design, insulation, fault energy, and protection. Start with simulation and isolated low-energy teaching hardware. Mains electricity is not an introductory material.
-
-### Semiconductor manufacturing, microsystems, and instrumentation
-
-`Materials/devices → process and statistics → sensing/microsystems → measurement chain → reliability and calibration`
-
-Strengthen solid-state physics, chemistry/materials, clean processes, statistical process control, and metrology. Fabrication, vacuum, high temperature, chemicals, or radiation equipment require an authorized laboratory.
-
-## Stage 4: integration project
-
-An integration project should expose all of these interfaces:
-
-- **Need:** user, context, measurable acceptance criteria, and explicit non-goals;
-- **Model:** assumptions, parameter sources, sensitivity, and failure range;
-- **Implementation:** schematic/code/HDL/mechanical or process files with versions;
-- **Verification:** baselines, test matrix, raw data, error, and uncertainty;
-- **Engineering constraints:** cost, power, size, maintainability, license, and supply risk;
-- **Safety:** hazard identification, energy boundary, stop conditions, and supervision;
-- **Communication:** one-page summary, full report, reproduction guide, and design-review record.
-
-## Adjusting the route
-
-### For research
-
-Add derivation, paper reproduction, and uncertainty analysis early. Track a narrow question deeply and treat “could not reproduce” as a valid result. Do not substitute a stack of surveys for research-method training.
-
-### For employment
-
-Extract repeated capabilities from five to ten real role descriptions and build a requirement-to-evidence matrix. Prioritize toolchains, debugging, testing, and collaboration records without skipping theory that limits long-term judgment.
-
-### While enrolled in an EE program
-
-Use this roadmap as an interface layer. Add public explanations, answer feedback, and projects to institutional courses; bring laboratory access, safety training, and peer review to self-study. Do not sacrifice depth in current courses merely to move faster on the map.
-
-### With software only
-
-You can complete substantial work in models, simulation, public data, HDL verification, and control algorithms. Mark hardware results “awaiting validation,” list parasitics, noise, quantization, thermal, and manufacturing effects that simulation omitted, and close the loop later.
-
-Next: choose one mainline matching your stage in the [course catalog](courses/index.md), not the largest number of courses.
+1. **Bare-Metal Mastery Without Vendor Bloat**: Start with **[Stanford CS 107E](courses/embedded/stanford-cs107e.md)**—writing linker scripts, GPIO/timer/interrupt drivers, and a graphical console directly against hardware manuals with zero OS or vendor HAL—and pair with **[UT Austin EE 319K](courses/embedded/utaustin-ee319k.md)** for ARM Cortex-M ADC/DAC acquisition and real-time threading.
+2. **Real-Time Guarantees & Formal CPS Modeling**: Study **[UCB EECS 149 Cyber-Physical Systems](courses/embedded/ucb-eecs149.md)** for hybrid dynamics, RMS/EDF scheduling, priority inversion, and temporal-logic verification.
+3. **Custom PCBs & Switching Power Conversion**: Follow our **[KiCad PCB & Budget Home Bench Guide](tools/pcb-bench-embedded.md)** for schematic capture, return-current layout, and bench bring-up; dive into **[CU Boulder ECEN 5797 Power Electronics (Robert Erickson)](courses/em-rf-power/cuboulder-power-electronics.md)** to model and compensate Buck, Boost, and Flyback converters in `LTspice`.
