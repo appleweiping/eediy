@@ -18,8 +18,9 @@ theme:
   language: en
   static_templates:
     - 404.html
-  logo: assets/images/eediy-logo.svg
-  favicon: assets/images/eediy-logo.svg
+  logo: assets/images/logo.png
+  favicon: assets/images/favicon.ico
+  apple-touch-icon-precomposed: assets/images/mobile_icon.png
   include_search_page: false
   search_index_only: true
   font:

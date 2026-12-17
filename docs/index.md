@@ -1,8 +1,8 @@
-# 前言
-
 <p align="center">
-  <img class="ee-hero-banner" src="assets/images/eediy-hero.svg" alt="EEDIY · 电子与计算机工程自学指南" width="720">
+  <img class="ee-hero-banner" src="assets/images/title.png" alt="EEDIY · 电子与计算机工程自学指南" width="600">
 </p>
+
+# 前言
 
 **🚀 最新更新：全书重构至 17 大专业章节、95 门严选公开课与 14 篇 EE 工具/流片指南（中英双语独立检索），新增 [分人群使用指南](guide.md)、[混合信号 IC](courses/mixed-signal-ic/index.md)、[EDA 与形式化验证](courses/eda-verification/index.md)、[高速硬件 SI/PI](courses/pcb-highspeed-hw/index.md) 与 [电机 FOC / 宽禁带电源](courses/power-energy/index.md)。**
 

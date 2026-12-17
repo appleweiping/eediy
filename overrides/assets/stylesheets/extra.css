@@ -23,15 +23,10 @@ body {
 
 .ee-hero-banner {
   display: block;
-  margin: 0.4rem auto 1.4rem;
+  margin: 0.5rem auto 1.25rem;
+  width: 600px;
   max-width: 100%;
   height: auto;
-  border-radius: 0.75rem;
-  box-shadow: 0 8px 24px rgba(11, 25, 44, 0.16);
-}
-
-[data-md-color-scheme="slate"] .ee-hero-banner {
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
 }
 
 /* Readable book-like typography matching csdiy.wiki */

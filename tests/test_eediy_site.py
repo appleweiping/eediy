@@ -101,8 +101,8 @@ def test_content_depth_links_and_zero_marketing_cliches() -> None:
         zh_text = zh_file.read_text(encoding="utf-8")
         en_text = en_file.read_text(encoding="utf-8")
 
-        assert zh_text.lstrip().startswith("# "), f"Missing H1 heading in docs/{rel}"
-        assert en_text.lstrip().startswith("# "), f"Missing H1 heading in docs/en/{rel}"
+        assert re.search(r"^# \S", zh_text, re.M), f"Missing H1 heading in docs/{rel}"
+        assert re.search(r"^# \S", en_text, re.M), f"Missing H1 heading in docs/en/{rel}"
 
         min_zh_len = 900 if rel.endswith("index.md") or rel == "postscript.md" else 1600
         min_en_len = 1600 if rel.endswith("index.md") or rel == "postscript.md" else 2600
