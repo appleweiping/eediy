@@ -1,0 +1,36 @@
+name: "📚 课程增补或个人实验仓库投稿 / Course or Lab Repo Submission"
+description: "推荐符合公开讲义+开源可复现实验标准的 EE/ECE 课程，或提交你的课程实验 GitHub 仓库"
+title: "[Resource] "
+labels: ["enhancement", "curriculum"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 投稿类型 / Submission Type
+      options:
+        - "补充个人/社区开源实验仓库 (Add open-source lab/notes repo to an existing course)"
+        - "推荐新公开课 (Recommend a new open university course)"
+        - "推荐开源工具或实验平替方案 (Recommend an open-source tool / bench workflow)"
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: 课程名称或章节 / Course Name & Chapter
+      placeholder: "例如：Stanford EE 214B / 模拟集成电路核心"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 公开课程主页或 GitHub 仓库链接 / Public URL
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 资源完整度与开源实验复现说明 / Lab Reproducibility Notes
+      description: "请说明包含哪些公开视频/讲义/Lab，以及自学者如何用开源工具或桌面硬件跑通实验。"
+    validations:
+      required: true

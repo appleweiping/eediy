@@ -1,0 +1,91 @@
+:root {
+  --ee-focus-ring: #0288d1;
+}
+
+[data-md-color-scheme="slate"] {
+  --ee-focus-ring: #4dd0e1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 1.55rem;
+  width: 1.55rem;
+  filter: brightness(0) invert(1);
+}
+
+.ee-hero-banner {
+  display: block;
+  margin: 0.4rem auto 1.4rem;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgba(11, 25, 44, 0.16);
+}
+
+[data-md-color-scheme="slate"] .ee-hero-banner {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+}
+
+/* Readable book-like typography matching csdiy.wiki */
+.md-typeset {
+  line-height: 1.72;
+}
+
+.md-typeset blockquote {
+  border-left-width: 0.22rem;
+}
+
+.md-typeset__table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.md-typeset table:not([class]) th {
+  white-space: nowrap;
+}
+
+.md-typeset table:not([class]) td {
+  vertical-align: top;
+}
+
+.md-typeset ul.task-list input[type="checkbox"] {
+  cursor: pointer;
+}
+
+:where(
+  .md-typeset a,
+  button,
+  input,
+  summary,
+  [role="button"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  border-radius: 0.15rem;
+  outline: 0.14rem solid var(--ee-focus-ring);
+  outline-offset: 0.14rem;
+}
+
+@media print {
+  .md-header,
+  .md-sidebar,
+  .md-footer {
+    display: none !important;
+  }
+
+  .md-main__inner,
+  .md-content {
+    margin: 0;
+    max-width: none;
+  }
+}

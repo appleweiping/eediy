@@ -1,70 +1,57 @@
 # Recommended Books
 
-Lecture videos are unbeatable for building **physical intuition** during your first encounter with a subject, but the engineering details that decide whether a chip boots or oscillates—pole-zero approximations, BSIM $g_m/I_D$ design charts, clock-domain-crossing MTBF bounds, or state-space averaged converter models—only stick when you work through a definitive textbook and solve its design problems.
+In Electrical & Computer Engineering, a poorly written textbook does real damage: it drops fifteen coupled partial differential equations or small-signal parameters onto page one without explaining what physical bottleneck forced engineers to invent that model in the first place. Great engineering books do the exact opposite — they reveal **the physical intuition, the simplifying approximation, and the exact frequency, voltage, or geometry regime where that approximation breaks down**.
 
-Rather than dumping an exhaustive bibliography, this page curates **1–2 battle-tested classics per subfield** used across the top ECE departments worldwide.
-
----
-
-## 1. Circuits, Analog Electronics & Analog/RF IC Design
-
-- ***Foundations of Analog and Digital Electronic Circuits*** — **Anant Agarwal & Jeffrey H. Lang**
-    - **Paired Course**: [MIT 6.002](courses/circuits/mit-6002.md)
-    - **Why Read It**: Arguably the most coherent introductory circuits book ever written. By framing circuit theory explicitly around the **Lumped-Matter Discipline**, it shows where Kirchhoff's laws emerge from Maxwell's equations and unifies digital MOS switching, small-signal amplification, and energy-storage transients under one conceptual roof.
-- ***Microelectronic Circuits* (8th Ed.)** — **Adel S. Sedra, Kenneth C. Smith, Tony Chan Carusone & Vincent Gaudet**
-    - **Paired Course**: Undergraduate electronics desk reference
-    - **Why Read It**: When lecture slides skip intermediate steps, "Sedra & Smith" offers the clearest worked examples and graduated problem sets on diodes, BJT/MOSFET biasing, op-amp topologies, active filters, and digital CMOS stages.
-- ***Design of Analog CMOS Integrated Circuits* (2nd Ed.)** — **Behzad Razavi**
-    - **Paired Courses**: [UCLA Razavi Electronics](courses/analog-ic/ucla-razavi-electronics.md), [UCB EE 140](courses/analog-ic/ucb-ee140-240.md)
-    - **Why Read It**: The universal standard for CMOS analog IC design—covering single-stage amplifiers, cascodes, differential pairs, current mirrors, frequency response, noise, feedback, OTAs, stability compensation, bandgap references, and PLLs. Razavi teaches you to inspect node impedances and dominant poles by sight rather than drowning in $6 \times 6$ nodal matrices. Pair with **Gray, Hurst, Lewis & Meyer** (*Analysis and Design of Analog Integrated Circuits*, 5th Ed.) for deeper bipolar/device coverage.
-- ***Systematic Design of Analog CMOS Circuits: Using Pre-Computed Lookup Tables*** — **Paul G. A. Jespers & Boris Murmann**
-    - **Paired Course**: [Stanford EE 214B](courses/analog-ic/stanford-ee214b.md)
-    - **Why Read It**: The bridge between textbook square-law exercises and real nanoscale tape-outs. It shows how to pre-characterize BSIM4 $g_m/I_D$ lookup tables and translate gain, bandwidth, noise, and power specifications directly into transistor dimensions—pairing seamlessly with our [SPICE & SKY130 Analog IC Flow](tools/analog-spice-sky130.md).
-- ***The Art of Electronics* (3rd Ed.)** — **Paul Horowitz & Winfield Hill**
-    - **Paired Course**: [MIT 6.101](courses/circuits/mit-6101.md) & all board-level hardware work
-    - **Why Read It**: Zero academic fluff—pure laboratory wisdom on real component non-idealities, precision op-amp input bias/offset traps, low-noise front ends, ADC/DAC interfacing, voltage references, and power-rail decoupling.
-- ***RF Microelectronics* (2nd Ed.)** & ***Microwave Engineering* (4th Ed.)** — **Behzad Razavi** / **David M. Pozar**
-    - **Paired Courses**: [MIT 6.013](courses/em-rf-power/mit-6013.md), [Razavi RF & PySDR](courses/em-rf-power/razavi-rf-pysdr.md)
-    - **Why Read It**: Pozar masters passive transmission lines, waveguides, S-parameters, and Smith-chart matching; Razavi masters active CMOS transceiver budgets, noise figure, IIP3 linearity, LNAs, mixers, VCO phase noise, and frequency synthesizers.
+Below are our battle-tested book recommendations across all 17 domains of this guide. Several of these classics have been legally released online for free by their authors.
 
 ---
 
-## 2. Digital Design, Computer Architecture & CMOS VLSI
+## 1. Mathematics, Optimization & Semiconductor Device Physics
 
-- ***Digital Design and Computer Architecture* (RISC-V Edition)** — **Sarah L. Harris & David Harris**
-    - **Paired Courses**: [ETHZ DDCA](courses/digital-arch/ethz-ddca.md), [UCB CS 61C](courses/digital-arch/ucb-cs61c.md)
-    - **Why Read It**: Moves cleanly from MOS switches, Boolean logic, and synthesizable SystemVerilog idioms (blocking vs. non-blocking discipline, setup/hold timing) straight into single-cycle, multi-cycle, and 5-stage pipelined RISC-V processors.
-- ***Computer Organization and Design* (RISC-V Edition)** & ***Computer Architecture: A Quantitative Approach* (6th Ed.)** — **David A. Patterson & John L. Hennessy**
-    - **Paired Courses**: [UCB CS 61C](courses/digital-arch/ucb-cs61c.md), [MIT 6.004](courses/digital-arch/mit-6004.md), [Cornell ECE 4750](courses/digital-arch/cornell-ece4750.md)
-    - **Why Read It**: The definitive two-volume sequence on hardware/software interfaces, pipelining, memory hierarchies, out-of-order superscalar execution, cache coherence, and domain-specific hardware accelerators.
-- ***CMOS VLSI Design: A Circuits and Systems Perspective* (4th Ed.)** — **Neil H. E. Weste & David Harris**
-    - **Paired Courses**: [MIT 6.375](courses/vlsi-fpga/mit-6375.md), [TinyTapeout & OpenLane](courses/vlsi-fpga/tinytapeout-openlane.md)
-    - **Why Read It**: Comprehensive treatment of Logical Effort delay modeling, static/dynamic standard cells, interconnect parasitics, power dissipation, SRAM arrays, clock distribution, and ASIC design-for-test.
+| Title & Authors | Domain | Why It Stands Out & How to Read It |
+| :--- | :--- | :--- |
+| ***Introduction to Linear Algebra***<br/>Gilbert Strang | Linear Algebra | Companion to [MIT 18.06](courses/math-physics/mit-1806.md). Builds deep geometric intuition around the four fundamental subspaces, orthogonal projections, least squares, and SVD rather than mechanical determinant crunching. |
+| ***Div, Grad, Curl, and All That***<br/>H. M. Schey | Vector Calculus & Fields | A crisp 160-page informal text using electrostatic and fluid flow pictures to make divergence, curl, Gauss's theorem, and Stokes' theorem effortless before tackling Maxwell's equations. |
+| ***Convex Optimization***<br/>Stephen Boyd & Lieven Vandenberghe | Convex Optimization ([Free Official PDF](https://web.stanford.edu/~boyd/cvxbook/)) | Companion to [Stanford EE 364A](courses/math-physics/stanford-ee364a.md). The shared mathematical engine behind analog circuit sizing, antenna beamforming, compressed sensing, and robotic MPC trajectory optimization. |
+| ***Modern Semiconductor Devices for Integrated Circuits***<br/>Chenming Hu | Semiconductor & CMOS Devices ([Free Official PDF](https://www.chu.berkeley.edu/modern-semiconductor-devices-for-integrated-circuits-chenming-calvin-hu-2010/)) | Companion to [UCB EE 130](courses/semiconductor-photonics/ucb-ee130-devices.md). Written by the inventor of the FinFET; bypasses tedious quantum formalism to deliver crystal-clear band diagrams, MOS C-V curves, and nanoscale short-channel physics. |
+| ***Silicon Photonics Design: From Devices to Systems***<br/>Lukas Chrostowski & Michael Hochberg | Silicon Photonics | Companion to [UBC Phot1x](courses/semiconductor-photonics/ubc-siepic-photonics.md). Bridges FDTD waveguide mode solving, directional couplers, and microring resonators directly to foundry PDK layout verification. |
 
 ---
 
-## 3. Signals, Communications, Information Theory & Control
+## 2. Circuits, Analog/Mixed-Signal Silicon & High-Speed Hardware
 
-- ***Signals and Systems* (2nd Ed.)** & ***Discrete-Time Signal Processing* (3rd Ed.)** — **Alan V. Oppenheim et al.**
-    - **Paired Courses**: [MIT RES.6-007](courses/signals-comms/mit-res6007.md), [MIT RES.6-008 & UCB EE 123](courses/signals-comms/mit-res6008-ee123.md)
-    - **Why Read It**: The canonical foundation for continuous- and discrete-time Fourier, Laplace, and Z-domain analysis, sampling theory, filter design, and multirate DSP, complete with tiered Basic/Advanced/Extension problem sets.
-- ***Convex Optimization*** — **Stephen Boyd & Lieven Vandenberghe** ([Free Official PDF](https://web.stanford.edu/~boyd/cvxbook/))
-    - **Paired Course**: [Stanford EE 364A](courses/math-physics/stanford-ee364a.md)
-    - **Why Read It**: Modern filter design, wireless power allocation, compressed sensing, trajectory optimization, and geometric-programming circuit sizing all speak the language of convexity, duality, and KKT conditions.
-- ***Information Theory, Inference, and Learning Algorithms*** — **David J. C. MacKay** ([Free Official PDF](https://www.inference.org.uk/itila/book.html))
-    - **Paired Course**: [MacKay & MIT 6.050J](courses/signals-comms/mackay-itila.md)
-    - **Why Read It**: Unifies Shannon source/channel coding, modern sparse-graph error-correcting codes (LDPC sum-product belief propagation), and Bayesian inference with crystal-clear algorithmic intuition. For wireless fading and MIMO channels, complement with **David Tse & Pramod Viswanath**, *Fundamentals of Wireless Communication* (also freely available online).
-- ***Feedback Systems* (2nd Ed.)** & ***Underactuated Robotics*** — **Karl J. Åström & Richard M. Murray** / **Russ Tedrake**
-    - **Paired Courses**: [Control Bootcamp & MIT 6.302](courses/control-robotics/brunton-control-6302.md), [MIT 6.832](courses/control-robotics/mit-6832.md)
-    - **Why Read It**: Both freely published online ([FBSwiki](https://fbswiki.org/) and [underactuated.mit.edu](https://underactuated.mit.edu/)). Åström & Murray seamlessly connect classical Bode/Nyquist loop shaping with state-space control, while Tedrake brings nonlinear dynamics, sum-of-squares Lyapunov certificates, and trajectory optimization alive in Python and `Drake`.
+| Title & Authors | Domain | Why It Stands Out & How to Read It |
+| :--- | :--- | :--- |
+| ***Foundations of Analog and Digital Electronic Circuits***<br/>Anant Agarwal & Jeffrey Lang | Intro Circuits & Electronics | Companion to [MIT 6.002](courses/circuits/mit-6002.md). Unifies the lumped-circuit abstraction, MOS switch logic, RLC transients, and small-signal amplification far better than traditional resistor-mesh doorstops. |
+| ***The Art of Electronics (3rd Ed.)***<br/>Paul Horowitz & Winfield Hill | Board-Level Hardware Design | Born in Harvard physics instrumentation labs; packed with real part numbers, precision low-noise front ends, voltage references, power-rail decoupling, and bench pitfalls with minimal academic fluff. |
+| ***Design of Analog CMOS Integrated Circuits (2nd Ed.)***<br/>Behzad Razavi | Core CMOS Analog ICs | Builds unmatched circuit-inspection fluency across current mirrors, cascodes, differential pairs, noise, feedback stability, two-stage op-amp compensation, and bandgap references. |
+| ***Systematic Design of Analog CMOS Circuits: Using Pre-Computed Lookup Tables***<br/>Paul Jespers & Boris Murmann | Nanoscale $g_m/I_D$ Analog Sizing | Companion to [Stanford EE 214B](courses/analog-ic/stanford-ee214b.md). Replaces broken nanoscale hand square-law formulas with systematic lookup-table trade-offs across noise, bandwidth, intrinsic gain, and power. |
+| ***Understanding Delta-Sigma Data Converters (2nd Ed.)***<br/>Shanthi Pavan, Richard Schreier & Gabor Temes | Data Converters (ADC/DAC) | Companion to [Delta-Sigma Converters](courses/mixed-signal-ic/delsig-oversampling-adc.md) and the open `delsig` toolbox; walks cleanly from oversampling noise-shaping intuition to continuous-time loop excess-delay compensation and DEM. |
+| ***Signal and Power Integrity — Simplified (3rd Ed.)***<br/>Eric Bogatin | High-Speed PCB SI/PI | Companion to [SI/PI](courses/pcb-highspeed-hw/bogatin-feranec-sipi.md). Explains characteristic impedance, termination reflections, differential crosstalk, split-plane return disasters, and PDN target impedance without intimidating field math. |
+| ***Electromagnetic Compatibility Engineering***<br/>Henry W. Ott | Hardware EMC, Grounding & ESD | Companion to [Hardware EMC](courses/pcb-highspeed-hw/emc-grounding-esd.md). Dismantles cargo-cult "split analog/digital ground" myths by analyzing minimum-inductance high-frequency return-current loops and common-mode radiation. |
 
 ---
 
-## 4. Embedded Systems & Power Electronics
+## 3. Digital Logic, Computer Architecture, EDA & HW/SW Co-Design
 
-- ***Introduction to Embedded Systems: A Cyber-Physical Systems Approach* (2nd Ed.)** — **Edward A. Lee & Sanjit A. Seshia** ([Free Official PDF](https://ptolemy.berkeley.edu/books/leeseshia/))
-    - **Paired Course**: [UCB EECS 149](courses/embedded/ucb-eecs149.md)
-    - **Why Read It**: Elevates embedded engineering above vendor register manuals into rigorous state-machine concurrency, continuous-discrete hybrid modeling, real-time scheduling guarantees, and temporal-logic verification.
-- ***Fundamentals of Power Electronics* (3rd Ed.)** — **Robert W. Erickson & Dragan Maksimović**
-    - **Paired Course**: [CU Boulder ECEN 5797](courses/em-rf-power/cuboulder-power-electronics.md)
-    - **Why Read It**: The gold-standard reference on switching converters—deriving steady-state DC-DC topologies from inductor volt-second and capacitor charge balance before building averaged small-signal switch models, current-mode control loops, and high-frequency magnetics.
+| Title & Authors | Domain | Why It Stands Out & How to Read It |
+| :--- | :--- | :--- |
+| ***Digital Design and Computer Architecture (RISC-V Edition)***<br/>Sarah Harris & David Harris | Digital Logic & CPU Datapaths | Companion to [ETHZ DDCA](courses/digital-arch/ethz-ddca.md). Exceptionally clear progression from CMOS gates, FSMs, and SystemVerilog idioms to single-cycle, multicycle, and 5-stage pipelined RISC-V cores. |
+| ***Computer Architecture: A Quantitative Approach (6th Ed.)***<br/>John Hennessy & David Patterson | Graduate Architecture & Accelerators | The quantitative reference for out-of-order superscalar execution, memory hierarchies, vector/SIMD/GPU threading, and domain-specific AI accelerators (DSAs). |
+| ***CMOS VLSI Design: A Circuits and Systems Perspective (4th Ed.)***<br/>Neil Weste & David Harris | Digital Integrated Circuits | Connects RTL gates to physical transistors: logical effort delay modeling, 6T SRAM read/write stability margins, carry-lookahead/tree adders, clock distribution, and power gating. |
+| ***VLSI Physical Design: From Graph Partitioning to Timing Closure (2nd Ed.)***<br/>Andrew B. Kahng, Jens Lienig et al. | Digital Backend & EDA Algorithms | Companion to [UCSD CSE 241A](courses/eda-verification/ucsd-sta-physical-design.md). Lucid algorithmic walkthrough of floorplanning, analytical placement, clock-tree synthesis, routing, and static timing closure. |
+| ***Computer Systems: A Programmer's Perspective (CS:APP, 3rd Ed.)***<br/>Randal Bryant & David O'Hallaron | Hardware/Software Boundary | Companion to [CMU 15-213](courses/hw-sw-codesign/cmu-15213-csapp.md). Reveals how ISA encoding, pipeline hazards, cache lines, linkers, and hardware page tables shape every C program and OS kernel. |
+
+---
+
+## 4. Signals, Wireless Communications, Control, Robotics, RF & Power
+
+| Title & Authors | Domain | Why It Stands Out & How to Read It |
+| :--- | :--- | :--- |
+| ***Signals and Systems (2nd Ed.)*** & ***Discrete-Time Signal Processing (3rd Ed.)***<br/>Alan V. Oppenheim et al. | Signals & Digital Signal Processing | Companions to [MIT RES.6-007](courses/signals-dsp/mit-res6007.md) and [RES.6-008](courses/signals-dsp/mit-res6008-ee123.md). Rigorous mathematical structure with outstanding problem sets; best read alongside Python spectral visualizations. |
+| ***Fundamentals of Wireless Communication***<br/>David Tse & Pramod Viswanath | Wireless Communications ([Free Official PDF](https://web.stanford.edu/~dntse/wireless_book.html)) | Companion to [Wireless Fading & OFDM](courses/communications-wireless/tse-wireless-ofdm.md). Derives coherence time/bandwidth, diversity, cyclic-prefix OFDM, and MIMO directly from multipath propagation physics. |
+| ***Information Theory, Inference, and Learning Algorithms***<br/>David J. C. MacKay | Information Theory & Coding ([Free Official PDF](https://www.inference.org.uk/itprnn/book.pdf)) | Companion to [MacKay Information Theory](courses/communications-wireless/mackay-itila.md). Connects Shannon capacity, arithmetic coding, LDPC factor-graph belief propagation, and Bayesian inference with rare clarity. |
+| ***Feedback Systems: An Introduction for Scientists and Engineers (2nd Ed.)***<br/>Karl Johan Åström & Richard M. Murray | Feedback Control ([Free Official Online Book](https://fbsbook.org/)) | Companion to [Classical & State-Space Control](courses/control-systems/douglas-mit-6302.md). seamlessly unifies state-space dynamics with frequency-domain loop shaping, robustness margins, and anti-windup engineering. |
+| ***Modern Robotics*** & ***Underactuated Robotics***<br/>Kevin Lynch & Frank Park / Russ Tedrake | Robotics & Optimal Control (Both Officially Free Online) | `modernrobotics.org` replaces painful DH tables with clean $SE(3)$ screw-theory exponentials; `underactuated.mit.edu` pairs nonlinear dynamics, LQR/MPC trajectory optimization, and interactive `Drake` code. |
+| ***Microwave Engineering (4th Ed.)*** & ***RF Microelectronics (2nd Ed.)***<br/>David M. Pozar / Behzad Razavi | Microwave Networks & CMOS RFIC | Pozar grounds transmission lines, Smith charts, S-parameters, couplers, and filters; Razavi links transceiver system budgets (NF, IIP3, phase noise) directly to transistor-level LNAs, mixers, and LC-VCOs. |
+| ***Fundamentals of Power Electronics (3rd Ed.)***<br/>Robert W. Erickson & Dragan Maksimović | Power Electronics | Companion to [CU Boulder ECEN 5797](courses/power-energy/cuboulder-ecen5797.md). Derives converter steady state, averaged-switch small-signal models, RHPZ loop compensation, soft switching, and high-frequency magnetics from first principles. |
