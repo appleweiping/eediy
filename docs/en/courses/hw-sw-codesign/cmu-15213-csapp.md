@@ -135,3 +135,4 @@ Running this prints **1,183 misses** for the naive loop versus **287 misses** (w
 - **Official CS:APP 3rd Edition Self-Study Labs Portal (free `.tar` handouts for Data, Bomb, Attack, Cache, Shell & Malloc Labs)**: <https://csapp.cs.cmu.edu/3e/labs.html>
 - **CMU 15-213 Official Course Schedule & Lecture Slides Archive**: <https://www.cs.cmu.edu/~213/>
 - **Recorded Lecture Reference**: Search `CMU 15-213 Fall 2015 Bryant O'Hallaron` for the complete lecture video archive taught by the textbook authors themselves.
+- **Verified Self-Study Labs Reference Repository (Data / Bomb / Attack / Cache / Shell / Malloc / Proxy)**: <https://github.com/appleweiping/csapp-labs>

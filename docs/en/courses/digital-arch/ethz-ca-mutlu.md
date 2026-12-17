@@ -107,4 +107,5 @@ void update(bool request_found, ReqBuffer::iterator& req_it) override {
 - **ETHZ SAFARI Graduate Computer Architecture Official Portal (complete Fall slide PDFs, required paper lists & open lab handouts)**: <https://safari.ethz.ch/architecture/> (see recent full archives such as <https://safari.ethz.ch/architecture/fall2024/>)
 - **Ramulator 2.0 Modular Cycle-Accurate DRAM Simulator Repository**: <https://github.com/CMU-SAFARI/ramulator2>
 - **Onur Mutlu Official Graduate Lecture & Seminar Recordings**: <https://www.youtube.com/@OnurMutluLectures>
+- **Simulator-Based Architecture Labs Reference Repository (Caching, Branch Prediction, Prefetching & Memory Scheduling)**: <https://github.com/appleweiping/ethz-computer-architecture>
 - **Recommended Companion Books**: John L. Hennessy & David A. Patterson, *Computer Architecture: A Quantitative Approach (6th Edition)*; Bruce Jacob, Spencer Ng & David Wang, *Memory Systems: Cache, DRAM, Disk*

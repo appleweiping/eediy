@@ -144,3 +144,4 @@ int main(void) {
 - **CS:APP 第 3 版官方自学实验大厅（免费提供 Data / Bomb / Attack / Cache / Shell / Malloc 全套 Self-Study Handout `.tar` 包与讲义）**：<https://csapp.cs.cmu.edu/3e/labs.html>
 - **CMU 15-213 最新学期官方课程日程与公开课件档案**：<https://www.cs.cmu.edu/~213/>
 - **Bilibili / YouTube 经典配套课堂实录关键词**：搜索 `CMU 15-213 Fall 2015 Bryant O'Hallaron`（两位原书作者亲自同台授课的完整高清录像）
+- **课程七大实验完整验证参考仓库（Data / Bomb / Attack / Cache / Shell / Malloc / Proxy）**：<https://github.com/appleweiping/csapp-labs>
