@@ -1,8 +1,8 @@
-# Foreword
-
 <p align="center">
-  <img class="ee-hero-banner" src="assets/images/eediy-hero.svg" alt="EEDIY · ECE Self-Learning Guide" width="720">
+  <img class="ee-hero-banner" src="assets/images/title.png" alt="EEDIY · ECE Self-Learning Guide" width="600">
 </p>
+
+# Foreword
 
 **🚀 Release Highlights: Expanded to 17 core engineering chapters, 95 vetted open university & open-hardware courses, and 14 practical toolchain guides with isolated bilingual search, featuring the new [Persona Study Guide](guide.md), [Mixed-Signal ICs](courses/mixed-signal-ic/index.md), [EDA & Formal Verification](courses/eda-verification/index.md), [High-Speed PCB SI/PI](courses/pcb-highspeed-hw/index.md), and [Motor FOC & Wide-Bandgap Power](courses/power-energy/index.md).**
 

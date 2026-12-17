@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="overrides/assets/images/eediy-hero.svg" alt="EEDIY Banner" width="760">
+  <img src="overrides/assets/images/title.png" alt="EEDIY" width="600">
 </p>
 
 <h1 align="center">EEDIY · 电子与计算机工程自学指南 (ECE Self-Learning Guide)</h1>
