@@ -1,106 +1,70 @@
+# Recommended Books
+
+Lecture videos are unbeatable for building **physical intuition** during your first encounter with a subject, but the engineering details that decide whether a chip boots or oscillates—pole-zero approximations, BSIM $g_m/I_D$ design charts, clock-domain-crossing MTBF bounds, or state-space averaged converter models—only stick when you work through a definitive textbook and solve its design problems.
+
+Rather than dumping an exhaustive bibliography, this page curates **1–2 battle-tested classics per subfield** used across the top ECE departments worldwide.
+
 ---
-title: Textbooks and Long-Term Reading
-description: Build an executable method for selecting, reading, practicing from, and versioning textbooks during EE self-study.
+
+## 1. Circuits, Analog Electronics & Analog/RF IC Design
+
+- ***Foundations of Analog and Digital Electronic Circuits*** — **Anant Agarwal & Jeffrey H. Lang**
+    - **Paired Course**: [MIT 6.002](courses/circuits/mit-6002.md)
+    - **Why Read It**: Arguably the most coherent introductory circuits book ever written. By framing circuit theory explicitly around the **Lumped-Matter Discipline**, it shows where Kirchhoff's laws emerge from Maxwell's equations and unifies digital MOS switching, small-signal amplification, and energy-storage transients under one conceptual roof.
+- ***Microelectronic Circuits* (8th Ed.)** — **Adel S. Sedra, Kenneth C. Smith, Tony Chan Carusone & Vincent Gaudet**
+    - **Paired Course**: Undergraduate electronics desk reference
+    - **Why Read It**: When lecture slides skip intermediate steps, "Sedra & Smith" offers the clearest worked examples and graduated problem sets on diodes, BJT/MOSFET biasing, op-amp topologies, active filters, and digital CMOS stages.
+- ***Design of Analog CMOS Integrated Circuits* (2nd Ed.)** — **Behzad Razavi**
+    - **Paired Courses**: [UCLA Razavi Electronics](courses/analog-ic/ucla-razavi-electronics.md), [UCB EE 140](courses/analog-ic/ucb-ee140-240.md)
+    - **Why Read It**: The universal standard for CMOS analog IC design—covering single-stage amplifiers, cascodes, differential pairs, current mirrors, frequency response, noise, feedback, OTAs, stability compensation, bandgap references, and PLLs. Razavi teaches you to inspect node impedances and dominant poles by sight rather than drowning in $6 \times 6$ nodal matrices. Pair with **Gray, Hurst, Lewis & Meyer** (*Analysis and Design of Analog Integrated Circuits*, 5th Ed.) for deeper bipolar/device coverage.
+- ***Systematic Design of Analog CMOS Circuits: Using Pre-Computed Lookup Tables*** — **Paul G. A. Jespers & Boris Murmann**
+    - **Paired Course**: [Stanford EE 214B](courses/analog-ic/stanford-ee214b.md)
+    - **Why Read It**: The bridge between textbook square-law exercises and real nanoscale tape-outs. It shows how to pre-characterize BSIM4 $g_m/I_D$ lookup tables and translate gain, bandwidth, noise, and power specifications directly into transistor dimensions—pairing seamlessly with our [SPICE & SKY130 Analog IC Flow](tools/analog-spice-sky130.md).
+- ***The Art of Electronics* (3rd Ed.)** — **Paul Horowitz & Winfield Hill**
+    - **Paired Course**: [MIT 6.101](courses/circuits/mit-6101.md) & all board-level hardware work
+    - **Why Read It**: Zero academic fluff—pure laboratory wisdom on real component non-idealities, precision op-amp input bias/offset traps, low-noise front ends, ADC/DAC interfacing, voltage references, and power-rail decoupling.
+- ***RF Microelectronics* (2nd Ed.)** & ***Microwave Engineering* (4th Ed.)** — **Behzad Razavi** / **David M. Pozar**
+    - **Paired Courses**: [MIT 6.013](courses/em-rf-power/mit-6013.md), [Razavi RF & PySDR](courses/em-rf-power/razavi-rf-pysdr.md)
+    - **Why Read It**: Pozar masters passive transmission lines, waveguides, S-parameters, and Smith-chart matching; Razavi masters active CMOS transceiver budgets, noise figure, IIP3 linearity, LNAs, mixers, VCO phase noise, and frequency synthesizers.
+
 ---
 
-[中文](../books.md)
+## 2. Digital Design, Computer Architecture & CMOS VLSI
 
-# Textbooks and Long-Term Reading
+- ***Digital Design and Computer Architecture* (RISC-V Edition)** — **Sarah L. Harris & David Harris**
+    - **Paired Courses**: [ETHZ DDCA](courses/digital-arch/ethz-ddca.md), [UCB CS 61C](courses/digital-arch/ucb-cs61c.md)
+    - **Why Read It**: Moves cleanly from MOS switches, Boolean logic, and synthesizable SystemVerilog idioms (blocking vs. non-blocking discipline, setup/hold timing) straight into single-cycle, multi-cycle, and 5-stage pipelined RISC-V processors.
+- ***Computer Organization and Design* (RISC-V Edition)** & ***Computer Architecture: A Quantitative Approach* (6th Ed.)** — **David A. Patterson & John L. Hennessy**
+    - **Paired Courses**: [UCB CS 61C](courses/digital-arch/ucb-cs61c.md), [MIT 6.004](courses/digital-arch/mit-6004.md), [Cornell ECE 4750](courses/digital-arch/cornell-ece4750.md)
+    - **Why Read It**: The definitive two-volume sequence on hardware/software interfaces, pipelining, memory hierarchies, out-of-order superscalar execution, cache coherence, and domain-specific hardware accelerators.
+- ***CMOS VLSI Design: A Circuits and Systems Perspective* (4th Ed.)** — **Neil H. E. Weste & David Harris**
+    - **Paired Courses**: [MIT 6.375](courses/vlsi-fpga/mit-6375.md), [TinyTapeout & OpenLane](courses/vlsi-fpga/tinytapeout-openlane.md)
+    - **Why Read It**: Comprehensive treatment of Logical Effort delay modeling, static/dynamic standard cells, interconnect parasitics, power dissipation, SRAM arrays, clock distribution, and ASIC design-for-test.
 
-A textbook can provide definitions, derivations, examples, and a durable reference, but it cannot create a complete learning loop by itself. Start with the [course catalogue](courses/index.md) to check goals, prerequisites, public resources, and feedback conditions. Then decide which primary text and chapters you need and how understanding will be verified. This page does not rank books by reputation; it provides a reusable selection and reading system.
+---
 
-## The role of a textbook in a self-study system
+## 3. Signals, Communications, Information Theory & Control
 
-A robust set of learning materials usually contains four roles:
+- ***Signals and Systems* (2nd Ed.)** & ***Discrete-Time Signal Processing* (3rd Ed.)** — **Alan V. Oppenheim et al.**
+    - **Paired Courses**: [MIT RES.6-007](courses/signals-comms/mit-res6007.md), [MIT RES.6-008 & UCB EE 123](courses/signals-comms/mit-res6008-ee123.md)
+    - **Why Read It**: The canonical foundation for continuous- and discrete-time Fourier, Laplace, and Z-domain analysis, sampling theory, filter design, and multirate DSP, complete with tiered Basic/Advanced/Extension problem sets.
+- ***Convex Optimization*** — **Stephen Boyd & Lieven Vandenberghe** ([Free Official PDF](https://web.stanford.edu/~boyd/cvxbook/))
+    - **Paired Course**: [Stanford EE 364A](courses/math-physics/stanford-ee364a.md)
+    - **Why Read It**: Modern filter design, wireless power allocation, compressed sensing, trajectory optimization, and geometric-programming circuit sizing all speak the language of convexity, duality, and KKT conditions.
+- ***Information Theory, Inference, and Learning Algorithms*** — **David J. C. MacKay** ([Free Official PDF](https://www.inference.org.uk/itila/book.html))
+    - **Paired Course**: [MacKay & MIT 6.050J](courses/signals-comms/mackay-itila.md)
+    - **Why Read It**: Unifies Shannon source/channel coding, modern sparse-graph error-correcting codes (LDPC sum-product belief propagation), and Bayesian inference with crystal-clear algorithmic intuition. For wireless fading and MIMO channels, complement with **David Tse & Pramod Viswanath**, *Fundamentals of Wireless Communication* (also freely available online).
+- ***Feedback Systems* (2nd Ed.)** & ***Underactuated Robotics*** — **Karl J. Åström & Richard M. Murray** / **Russ Tedrake**
+    - **Paired Courses**: [Control Bootcamp & MIT 6.302](courses/control-robotics/brunton-control-6302.md), [MIT 6.832](courses/control-robotics/mit-6832.md)
+    - **Why Read It**: Both freely published online ([FBSwiki](https://fbswiki.org/) and [underactuated.mit.edu](https://underactuated.mit.edu/)). Åström & Murray seamlessly connect classical Bode/Nyquist loop shaping with state-space control, while Tedrake brings nonlinear dynamics, sum-of-squares Lyapunov certificates, and trajectory optimization alive in Python and `Drake`.
 
-| Role | Problem it solves | Operating boundary |
-| --- | --- | --- |
-| Primary text | Establishes one notation, concept order, and derivation spine | Keep one per stage to avoid constant switching between symbol systems |
-| Reference text | Provides a second explanation or a more complete proof | Consult for a defined question instead of restarting from page one |
-| Problem source | Exposes gaps in understanding and trains calculation, modeling, and argument | Pair with solutions, numerical results, or structured peer review |
-| Engineering handbook | Supports lookup of devices, formulas, units, approximations, and design ranges | Use for verification, not as a replacement for concepts and derivations |
+---
 
-Course pages separate notes, textbooks, exercises, and exams by resource type. Before selecting a text, read the page sections on public-resource completeness, risks and gaps, and the latest review date.
+## 4. Embedded Systems & Power Electronics
 
-## Five gates for selecting a textbook
-
-1. **Goal fit:** the table of contents must support the observable capability for this stage, not merely share a subject label.
-2. **Affordable prerequisites:** sample three derivation-heavy pages and verify that most notation, mathematics, and physical background are within reach.
-3. **Feedback for practice:** require at least one reliable feedback path, such as solutions, tests, simulation, measurement, or structured review.
-4. **Traceable edition:** record the edition, chapter numbering, and errata source; collaborators should use the same edition.
-5. **Sustainable access:** confirm licensing, cost, region, format, and accessibility before committing to a long plan.
-
-If a candidate fails two of the first three gates, replace the primary text or repair prerequisites before adding more reading hours.
-
-## Build a shelf around current tasks
-
-Do not buy an entire professional library at once. Make every selected resource answer a current task:
-
-| Current task | Preferred entry | Reading emphasis |
-| --- | --- | --- |
-| Repair calculus, linear algebra, and differential equations | [Engineering Mathematics](courses/mathematics/index.md) | Definitions, representative derivations, exercises, and dimensional checks |
-| Build circuit models | [Circuits](courses/circuits/index.md) | Modeling assumptions, sign conventions, limiting cases, and measurable quantities |
-| Learn signals, systems, and transforms | [Signals and Systems](courses/signals-systems/index.md) | Time-frequency correspondence, stability, and physical interpretation |
-| Enter probability and random processes | [Probability, Statistics, and Random Processes](courses/probability-statistics/index.md) | Conditions, distributions, expectation, estimation, and uncertainty |
-| Work with fields, waves, and boundaries | [Electromagnetics](courses/electromagnetics/index.md) | Coordinates, boundary conditions, approximation ranges, and energy relations |
-| Find tools and recording practices for a project | [Practice Guides](guides/index.md) | Reproducible environments, raw data, verification steps, and safety boundaries |
-
-Open the track page first, then compare mainline, alternative, and supplementary courses. These roles describe how to combine materials; they do not imply that every resource should be completed.
-
-## How to read at different stages
-
-### Foundation stage
-
-Let examples and short exercises drive reading. After each definition, write one example, one counterexample, and a unit-based or geometric interpretation. After each section, solve a small set of problems that exposes different error types. The target is fluency with notation and basic models, not a large proof count.
-
-### Core stage
-
-Place each chapter inside a real system. Connect differential equations to RC, RLC, or mechanical analogies; connect linear algebra to state space, least squares, or network equations. Use [Numerical Computing and Model Verification](guides/numerical-computing.md) to check hand derivations with computation without replacing the derivation itself.
-
-### Direction-depth stage
-
-Switch to question-driven reading. State the research or design problem first, then locate the required chapters, assumptions, and theorems. Maintain a notation sheet and a dependency graph showing the conditions behind each conclusion. When books use conflicting symbols, retain one project notation and document the conversions.
-
-### Project stage
-
-The textbook becomes a reference. The project specification, data, and test results form the mainline; use the text to explain anomalies, choose a model, and verify its range. Follow [Project Practice](guides/projects.md) to retain design decisions, failed attempts, and acceptance evidence.
-
-## A closed loop for one chapter
-
-Complete a chapter with this sequence:
-
-1. State in one sentence the engineering problem the chapter addresses.
-2. Scan headings, figures, and examples; list prior knowledge and gaps.
-3. Read the central definitions and derivations, marking assumptions, units, and boundary conditions.
-4. Close the material and reconstruct one key derivation or concept map.
-5. Solve at least one conceptual, one computational, and one transfer problem.
-6. Correct the work using a solution, simulation, measurement, or review, and classify each error.
-7. Write a short note explaining when the chapter’s model must not be used.
-
-Mark a chapter complete only when you can reconstruct, apply, and correct it. Page counts and highlighting are not completion evidence.
-
-## Exercises and solutions
-
-When solutions exist, complete the work independently and retain the original attempt before annotating the reason for each correction. When solutions are absent, use three levels of feedback:
-
-1. Check dimensions, signs, limiting cases, and order of magnitude.
-2. Cross-check with another method, such as analytic versus numerical results or node equations versus power balance.
-3. Ask a peer or instructor to review the argument, assumptions, and communication.
-
-An error log should contain only actionable information: error class, trigger, correct checking method, and next review date. [Getting Started](getting-started.md) provides a concrete four-week cadence and feedback loop.
-
-## Digital, print, and licensing choices
-
-Choose a format around the real workflow. Digital editions support search, citation, and portability; print supports extended derivation and side-by-side reading. In either format, preserve accurate bibliographic and edition information, do not upload restricted material, and do not treat personal purchase access as permission to share. Follow [Literature Search and Evidence Evaluation](guides/literature-research.md) and the [Contribution Guide](contributing.md) when citing, organizing, or contributing resources.
-
-## Internal reading entries
-
-- Start from [Engineering Mathematics](courses/mathematics/index.md) and inspect the verified notes, exercises, and textbook records on each course page.
-- Use [Physics Foundations](courses/physics/index.md) to repair mechanics, electromagnetism, and wave background.
-- Consult the [Global Roadmap](roadmap.md) to decide whether you need foundation literacy or direction depth.
-- Use [EE Mathematics Foundations](math-foundations.md) when the common mathematical core is unstable, then move to [Advanced Mathematics for EE](math-advanced.md).
-- Record calculations, plots, parameters, and corrections with [Data and Laboratory Records](guides/data-lab-notebooks.md).
-
-## Completion criteria
-
-A textbook plan is executable when it identifies one primary text, the chapters in scope, associated practice, feedback method, edition, and stopping rule. After four weeks, review completion rate, error distribution, and transfer into project work. If reading volume rises while representative tasks remain unsolved, reduce the material set and repair the feedback loop.
+- ***Introduction to Embedded Systems: A Cyber-Physical Systems Approach* (2nd Ed.)** — **Edward A. Lee & Sanjit A. Seshia** ([Free Official PDF](https://ptolemy.berkeley.edu/books/leeseshia/))
+    - **Paired Course**: [UCB EECS 149](courses/embedded/ucb-eecs149.md)
+    - **Why Read It**: Elevates embedded engineering above vendor register manuals into rigorous state-machine concurrency, continuous-discrete hybrid modeling, real-time scheduling guarantees, and temporal-logic verification.
+- ***Fundamentals of Power Electronics* (3rd Ed.)** — **Robert W. Erickson & Dragan Maksimović**
+    - **Paired Course**: [CU Boulder ECEN 5797](courses/em-rf-power/cuboulder-power-electronics.md)
+    - **Why Read It**: The gold-standard reference on switching converters—deriving steady-state DC-DC topologies from inductor volt-second and capacitor charge balance before building averaged small-signal switch models, current-mode control loops, and high-frequency magnetics.
