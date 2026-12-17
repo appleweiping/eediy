@@ -110,4 +110,5 @@ void update(bool request_found, ReqBuffer::iterator& req_it) override {
 - **ETHZ SAFARI 高级计算机体系结构官方课程门户（含历年秋季全套讲义 PDF、必读顶会论文清单与全套开源实验指导书）**：<https://safari.ethz.ch/architecture/>（可直接查阅近年完整归档如 <https://safari.ethz.ch/architecture/fall2024/>）
 - **Ramulator 2.0 现代模块化开源 DRAM 与内存系统仿真器官方仓库**：<https://github.com/CMU-SAFARI/ramulator2>
 - **Onur Mutlu 官方高清课程与前沿研讨会录像频道**：<https://www.youtube.com/@OnurMutluLectures>
+- **课程周期级仿真实验参考仓库（缓存、分支预测、硬件预取与 DRAM 内存调度）**：<https://github.com/appleweiping/ethz-computer-architecture>
 - **配套经典与进阶参考书**：John L. Hennessy & David A. Patterson, *Computer Architecture: A Quantitative Approach (6th Edition)*；Bruce Jacob, Spencer Ng & David Wang, *Memory Systems: Cache, DRAM, Disk*（深入 DRAM 物理时序与控制器的权威专著）
