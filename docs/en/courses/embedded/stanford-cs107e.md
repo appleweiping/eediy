@@ -1,41 +1,108 @@
 # Stanford CS 107E: Computer Systems from the Ground Up
 
-> - **Institution & Instructors**: Stanford University / Pat Hanrahan & Julie Zelenski
-> - **Prerequisites**: Introductory programming proficiency; no prior C, assembly, or hardware experience required
-> - **Lab & Simulation Stack**: Bare-metal C & RISC-V / ARM assembly, GNU cross-toolchain (`gcc`, `ld`, `objdump`, `gdb`), UART bootloader, Mango Pi MQ-Pro (Allwinner D1 `RV64GC` SoC) or Raspberry Pi bare-metal hardware (core modules simulatable in `QEMU`)
+> - **Institution & Instructors**: Stanford University / Pat Hanrahan (Turing Award Laureate) & Julie Zelenski
+> - **Prerequisites**: Introductory programming proficiency; no prior C, assembly, or hardware background required
+> - **Lab & Simulation Stack**: Bare-metal C & RISC-V / ARM assembly, GNU cross-toolchain (`gcc`, `ld`, `objdump`, `gdb`), UART XMODEM bootloader, Mango Pi MQ-Pro (Allwinner D1 `RV64GC` SoC) or Raspberry Pi bare-metal hardware (core modules simulatable in `QEMU`)
 > - **Difficulty**: 🌟🌟🌟🌟
-> - **Estimated Workload**: 90–115 hours (7 cumulative bare-metal system library labs + an ambitious bare-metal hardware/graphics final project)
+> - **Estimated Workload**: 90–115 hours (7 cumulative bare-metal system library labs + an open-ended bare-metal graphics/instrument final project)
 
-## Why This Course Destroys "HAL Wrapper" Fragility
+## Eliminating "HAL Wrapper" Fragility From Day One
 
-Ninety percent of beginner embedded tutorials train developers to click checkboxes in vendor code generators (like STM32CubeMX) and call five-layer bloated `HAL_UART_Transmit()` wrappers without having the slightest idea how the CPU actually boots or talks to silicon peripherals. The moment a linker section overflows, a compiler optimization elides a status poll, or an interrupt corrupts shared memory, they hit a wall.
+Most beginner embedded tutorials train developers to click checkboxes inside vendor code generators (like STM32CubeMX) and invoke five-layer `HAL_UART_Transmit()` wrappers without understanding how the processor actually boots or talks to memory-mapped silicon. The moment a linker section overflows, `-O2` elides a status-register poll, or an interrupt handler races foreground memory, black-box debugging grinds to a halt.
 
-Created by Turing Award laureate **Pat Hanrahan** and legendary Stanford systems educator **Julie Zelenski**, **CS 107E** takes the exact opposite path: **zero operating system, zero `libc` (not even `printf` or `malloc`!), and zero vendor HAL bloat**. You start with a raw single-board computer (historically ARM Raspberry Pi, recently modernized onto the open-ISA **Allwinner D1 `RV64GC` Mango Pi MQ-Pro**), a USB-serial cable, and the 1,300-page SoC hardware reference manual.
+Created by Turing Award laureate **Pat Hanrahan** and Stanford systems educator **Julie Zelenski**, **CS 107E** takes the exact opposite approach: **zero operating system, zero `libc` (not even `printf`, `strlen`, or `malloc`!), and zero vendor HAL bloat**. You sit down with a raw single-board computer (historically ARM Raspberry Pi, modernized onto the open-ISA **Allwinner D1 `RV64GC` Mango Pi MQ-Pro**), a USB-serial cable, and the 1,300-page SoC hardware user manual.
 
-Every single byte of machine code that executes from the reset vector onward is code **you wrote yourself**—and because Week $k$'s module becomes part of your personal `libmymango` library for Week $k+1$, any sloppy corner cut in Week 3's `printf` or Week 4's heap allocator comes back to haunt you in Week 7's HDMI graphics console until you engineer it right.
+Every single machine instruction executed from the hardware reset vector onward is code **you authored yourself**. Because Week $k$'s module compiles into your personal static library (`libmymango.a`) for Week $k+1$, any corner cut in Week 3's `printf` formatter or Week 4's heap allocator surfaces immediately in Week 6's HDMI framebuffer console—teaching you how to engineer genuinely dependable low-level firmware.
 
-## Seven Cumulative Layers from Reset Vector to Graphical Shell
+---
 
-1. **Reset Vector, Cross-Compilation & Linker Scripts (`start.s` & `memmap.ld`)**: Inspect how the processor boots at reset, initialize the stack pointer (`sp`), zero out the `.bss` segment before jumping to `_cstart`, and author custom GNU `ld` linker scripts placing `.text`, `.rodata`, `.data`, and heap boundaries at exact physical addresses.
-2. **Datasheet-Driven GPIO & Hardware Timers**: Translate raw datasheet register base addresses and bitfield tables into clean C structs, discovering firsthand why omitting `volatile` on a memory-mapped hardware register causes `gcc -O2` to hoist a status-polling loop into an infinite hang.
-3. **Hand-Rolled `strings`, `printf`, and Serial Bootloader**: Implement variadic `va_list` integer/hex formatting, safe bounded string primitives, and your own XMODEM UART bootloader capable of receiving and executing fresh bare-metal binaries over serial wires.
-4. **Bare-Metal Heap Allocator & Stack Backtracer (`malloc`/`free` & `backtrace`)**: Carve raw physical RAM into an 8-byte-aligned block allocator with coalescing headers, and walk saved RISC-V frame pointers (`fp`/`s0`) up the call stack to symbolize crash backtraces without an OS debugger!
-5. **Edge-Triggered Hardware Interrupts & Lock-Free Ring Buffers**: Wire an actual PS/2 keyboard clock/data line to GPIO pins, replace fragile busy-wait polling with **falling-edge hardware interrupts** capturing 11-bit scan-code frames at microsecond precision, and decouple the ISR from foreground code via a single-producer/single-consumer ring queue.
-6. **Double-Buffered HDMI Framebuffer & 2D Graphical Console**: Program the display engine directly to render bitmap fonts, geometric primitives, and tear-free page-flipped double buffering—culminating in an interactive bare-metal graphical shell or custom hardware instrument/game!
+## Six Cumulative Layers From Reset Vector to Bare-Metal Graphical Shell
+
+1. **Reset Vector, Cross-Compilation & Linker Scripts (`start.s` & `memmap.ld`)**: Trace exact reset execution, initialize the stack pointer (`sp`) in assembly, zero out uninitialized globals in `.bss` inside `_cstart`, and author custom GNU `ld` linker scripts placing `.text`, `.rodata`, `.data`, and heap boundaries at deterministic physical addresses.
+2. **Datasheet-Driven GPIO & Hardware Timers**: Translate raw SoC datasheet register base addresses and bitfield tables directly into C `volatile` structs, verifying via disassembly why omitting `volatile` causes `gcc -O2` to hoist a hardware status poll into an infinite loop.
+3. **Hand-Rolled `strings`, `printf`, and XMODEM Serial Bootloader**: Implement variadic `va_list` integer/hex formatting, bounded string primitives, and your own CRC-checked XMODEM UART bootloader—using your own bootloader to download every subsequent bare-metal binary onto your board!
+4. **Bare-Metal Heap Allocator & Crash Stack Backtracer (`malloc`/`free` & `backtrace`)**: Carve raw physical DRAM into an 8-byte-aligned block allocator with boundary-tag coalescing, and walk saved RISC-V frame pointers (`fp`/`s0`) up the call stack to symbolize crash backtraces with function names—without an OS or external debugger!
+5. **Edge-Triggered Hardware Interrupts & Lock-Free Ring Buffers**: Wire a physical PS/2 mechanical keyboard clock/data bus to GPIO pins, replace fragile polling loops with **falling-edge hardware interrupts** decoding 11-bit scan-code frames at microsecond precision, and decouple the ISR from foreground code through a single-producer/single-consumer circular queue.
+6. **Double-Buffered HDMI Framebuffer & 2D Graphical Console**: Drive the display engine's physical framebuffer directly to render anti-aliased primitives, bitmap fonts, and tear-free page-flipped double buffering—culminating in a standalone bare-metal graphical terminal or hardware instrument.
+
+---
+
+## Code Deep Dive: Linker Script Symbols, `.bss` Zeroing & Surgical `volatile` MMIO
+
+Many developers who have written microcontroller C for years have never read the `.ld` linker script or `_cstart` routine that makes C globals legal. Study this concise CS 107E-style RISC-V startup pair (`memmap.ld` + `cstart.c`) to see exactly how linker section boundaries connect to bare-metal C:
+
+```ld
+/* File: memmap.ld  ---  Minimal RISC-V Bare-Metal Linker Script (DRAM @ 0x40000000) */
+ENTRY(_start)
+SECTIONS {
+    . = 0x40000000;
+    .text   : { KEEP(*(.text.start)) *(.text*) }
+    .rodata : ALIGN(8) { *(.rodata*) }
+    .data   : ALIGN(8) { *(.data*) *(.sdata*) }
+    .bss    : ALIGN(8) {
+        __bss_start = .;
+        *(.bss*) *(.sbss*) *(COMMON)
+        . = ALIGN(8);
+        __bss_end = .;
+    }
+    __heap_start = .;
+}
+```
+
+```c
+// File: cstart.c  ---  Zeroing .bss & driving memory-mapped GPIO with zero libc
+#include <stdint.h>
+
+// Linker symbols exist purely in the symbol table: their ADDRESS is the boundary!
+extern uint8_t __bss_start[], __bss_end[];
+
+// Allwinner D1 GPIO Port B MMIO register overlay (Base: 0x02000030)
+typedef struct {
+    volatile uint32_t cfg[4];   // 0x00..0x0C: 4-bit pin mux select per pin
+    volatile uint32_t dat;      // 0x10: Pin logic level register
+    volatile uint32_t drv[4];   // 0x14..0x20: Pad drive strength
+    volatile uint32_t pull[2];  // 0x24..0x28: Internal pull-up / pull-down
+} d1_gpio_port_t;
+
+#define GPIOB ((d1_gpio_port_t *)0x02000030UL)
+
+extern int main(void);
+
+void _cstart(void) {
+    // 1. Uninitialized C globals equal 0 ONLY because _cstart clears .bss here!
+    for (uint8_t *p = __bss_start; p < __bss_end; p++) {
+        *p = 0;
+    }
+
+    // 2. Surgical Read-Modify-Write: set PB0 (bits [3:0]) to Output (0x1)
+    //    without clobbering PB1..PB7 mux configurations in cfg[0]
+    GPIOB->cfg[0] = (GPIOB->cfg[0] & ~0xFu) | 0x1u;
+    GPIOB->dat   |= (1u << 0);  // Assert heartbeat LED prior to main()
+
+    main();
+    while (1) { __asm__ volatile("wfi"); }
+}
+```
+
+---
 
 ## Battle-Tested Bare-Metal Survival Rules
 
 !!! warning "Three Non-Negotiable Bare-Metal Engineering Rules"
-    - **Surgical Read-Modify-Write on Peripheral Registers**: Never blindly overwrite reserved bits in control registers (`*reg = val`). Always mask and merge (`*reg = (*reg & ~FIELD_MASK) | FIELD_VAL`) or use dedicated atomic set/clear hardware registers.
-    - **Keep ISRs Minimal and Non-Blocking**: Calling `printf()` over a 115,200-baud UART *inside* a PS/2 falling-edge GPIO interrupt takes milliseconds—guaranteeing you miss the next ten PS/2 clock edges and corrupt every keystroke. ISRs should capture hardware state, push to a ring buffer, clear the interrupt pending bit, and exit immediately.
-    - **Trust `objdump -d` Above All Else**: When bare-metal code faults or silently reboots, reading `riscv64-unknown-elf-objdump -d` alongside the fault PC (`mepc`/`mcause`) pinpoints null-pointer dereferences, misaligned accesses, and stack-smashed `ra` registers in seconds.
+    - **Linker Symbols Carry Addresses, Not Values**: A symbol defined in `memmap.ld` (`__bss_start = .;`) has no allocated storage variable—its *symbol address* is the memory boundary. Always declare linker boundaries as `extern uint8_t __bss_start[];` (or take `&__bss_start`). Reading `uint64_t x = __bss_start;` dereferences uninitialized RAM garbage as an address!
+    - **Surgical Read-Modify-Write on Peripheral Control Registers**: Never overwrite reserved bits in shared peripheral registers (`*reg = val`). Always mask and merge (`*reg = (*reg & ~FIELD_MASK) | FIELD_VAL`) or use dedicated atomic set/clear hardware registers.
+    - **Keep ISRs Short and Non-Blocking**: Calling a 115,200-baud UART `printf()` inside a falling-edge PS/2 GPIO interrupt stalls for ~1 ms—guaranteeing you miss the next ten microsecond clock edges and corrupt every scan-code frame. Capture the pin bit, enqueue into a lock-free ring buffer, clear the hardware pending flag, and return immediately.
 
-## Low-Cost Hardware & QEMU Entry Path
+---
 
-The official **Mango Pi MQ-Pro (Allwinner D1-H RISC-V)** board costs roughly \$15–\$25 USD, plus a \$3 CP2102 USB-TTL serial adapter and a cheap PS/2 keyboard. If you want to start immediately while waiting for hardware shipping, the startup assembly, linker script, string/`printf`, stack backtrace, and heap allocator modules can be practiced directly on `QEMU`'s `virt` RISC-V machine with `gdb-multiarch`.
+## Low-Cost Hardware & Zero-Hardware `QEMU` Entry Path
+
+The official **Mango Pi MQ-Pro (Allwinner D1-H RISC-V)** single-board computer costs roughly USD 18–25, paired with a USD 3 CP2102 USB-TTL serial cable and a basic PS/2 keyboard. While waiting for parts to arrive, you can complete the startup assembly, linker script, string/`printf` formatter, stack backtracer, and heap allocator labs immediately on your laptop using `qemu-system-riscv64 -machine virt -nographic -bios none` attached to `gdb-multiarch`.
+
+---
 
 ## Public Resources & Verified Links
 
-- **Official Stanford CS 107E Portal (complete RISC-V lecture notes, lab specs, bare-metal guides & datasheet extracts)**: <https://cs107e.github.io/>
-- **RISC-V GNU Cross-Compilation Toolchain**: <https://github.com/riscv-collab/riscv-gnu-toolchain>
+- **Official Stanford CS 107E Portal (complete RISC-V lecture notes, lab specs, bare-metal guides & Allwinner D1 datasheet extracts)**: <https://cs107e.github.io/>
+- **RISC-V GNU Cross-Compilation Toolchain Repository**: <https://github.com/riscv-collab/riscv-gnu-toolchain>
 - **QEMU Open-Source Machine Emulator**: <https://www.qemu.org/>

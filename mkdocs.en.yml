@@ -1,0 +1,271 @@
+site_name: EEDIY · ECE Self-Learning Guide
+site_description: Bilingual Electrical & Computer Engineering self-learning roadmap, open-silicon workflows, bench labs, and ~95 vetted open university courses
+site_author: Weiping Yan
+site_url: https://appleweiping.github.io/eediy/en/
+repo_url: https://github.com/appleweiping/eediy
+repo_name: appleweiping/eediy
+edit_uri: edit/main/docs/en/
+copyright: 'Copyright &copy; 2026 <a href="https://appleweiping.github.io/" target="_blank" rel="noopener noreferrer">Weiping Yan</a> (CC BY-NC-SA 4.0 / MIT)'
+
+docs_dir: docs/en
+site_dir: site/en
+use_directory_urls: true
+strict: true
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  static_templates:
+    - 404.html
+  logo: assets/images/eediy-logo.svg
+  favicon: assets/images/eediy-logo.svg
+  include_search_page: false
+  search_index_only: true
+  font:
+    text: Roboto Slab
+    code: Roboto Mono
+  features:
+    - header.autohide
+    - navigation.tracking
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.share
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - content.action.edit
+    - content.action.view
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: light blue
+      accent: deep purple
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: cyan
+      accent: deep purple
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+    edit: material/pencil
+    view: material/eye
+
+plugins:
+  - search:
+      lang:
+        - en
+  - minify:
+      minify_html: true
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+extra_javascript:
+  - assets/javascripts/extra.js
+  - assets/javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/appleweiping/eediy
+    - icon: fontawesome/solid/globe
+      link: https://appleweiping.github.io/
+  alternate:
+    - name: 简体中文
+      link: /eediy/
+      lang: zh-Hans
+    - name: English
+      link: /eediy/en/
+      lang: en
+
+nav:
+  - "Foreword": "index.md"
+  - "How to Use This Book": "guide.md"
+  - "EE Learning Roadmap": "roadmap.md"
+  - "Essential Tools & Open Silicon":
+      - "tools/index.md"
+      - "WSL2, Containers & Git/Makefile Workflows": "tools/env-git-makefile.md"
+      - "SPICE Simulation & Convergence Debugging": "tools/spice-simulation.md"
+      - "Open Analog IC Flow (SKY130 + xschem)": "tools/analog-spice-sky130.md"
+      - "Fast RTL Simulation & Cocotb Verification": "tools/digital-verilator-cocotb.md"
+      - "Formal Verification (SymbiYosys + SVA)": "tools/formal-symbiyosys.md"
+      - "Open Digital ASIC Flow & TinyTapeout": "tools/digital-rtl-openroad.md"
+      - "FPGA Selection, Scripted & Open Toolchains": "tools/fpga-toolchains.md"
+      - "KiCad Multi-Layer PCB & SMT Assembly": "tools/pcb-bench-embedded.md"
+      - "Reading Datasheets & BOM Component Selection": "tools/datasheet-bom.md"
+      - "Budget Home Bench & Instrument Debugging": "tools/bench-debugging.md"
+      - "Open 3D EM, RF & Magnetics (openEMS/FEMM)": "tools/open-em-rf-femm.md"
+      - "Scientific Python, SDR & Robotics Simulators": "tools/scientific-sdr-robotics.md"
+      - "EE Literature Search & LaTeX/CircuiTikZ Figures": "tools/research-latex-circuitikz.md"
+  - "Recommended Books": "books.md"
+  - "Math & Physics Foundations":
+      - "courses/math-physics/index.md"
+      - "MIT 18.06 · Linear Algebra": "courses/math-physics/mit-1806.md"
+      - "MIT 18.02 · Multivariable Calculus & Vector Fields": "courses/math-physics/mit-1802.md"
+      - "MIT 18.03 · Differential Equations": "courses/math-physics/mit-1803.md"
+      - "MIT 6.041 · Probabilistic Systems Analysis": "courses/math-physics/mit-6041.md"
+      - "Stanford EE 364A · Convex Optimization": "courses/math-physics/stanford-ee364a.md"
+      - "MIT 8.02 · Electricity and Magnetism": "courses/math-physics/mit-802.md"
+  - "Semiconductors, Photonics & MEMS":
+      - "courses/semiconductor-photonics/index.md"
+      - "Purdue ECE 606 · Solid-State & Semiconductors": "courses/semiconductor-photonics/purdue-ece606-nanohub.md"
+      - "MIT 6.728 · Applied Quantum Physics": "courses/semiconductor-photonics/mit-6728-quantum.md"
+      - "UCB EE 130 · Integrated-Circuit Devices": "courses/semiconductor-photonics/ucb-ee130-devices.md"
+      - "UBC Phot1x · Silicon Photonics (SiEPIC & Meep)": "courses/semiconductor-photonics/ubc-siepic-photonics.md"
+      - "MIT 6.777J · MEMS & Microsensors": "courses/semiconductor-photonics/mit-mems-sensors.md"
+  - "Circuits & Intro Electronics":
+      - "courses/circuits/index.md"
+      - "MIT 6.002 · Circuits and Electronics": "courses/circuits/mit-6002.md"
+      - "UCB EECS 16A/B · Information Devices & Systems": "courses/circuits/ucb-ee16ab.md"
+      - "Georgia Tech ECE 2040 · Linear Circuits": "courses/circuits/gt-linear-circuits.md"
+      - "MIT 6.101 · Analog Electronics Lab": "courses/circuits/mit-6101.md"
+      - "TI Precision Labs · Practical Op-Amp Engineering": "courses/circuits/ti-precision-labs-opamps.md"
+  - "Core Analog Integrated Circuits":
+      - "courses/analog-ic/index.md"
+      - "UCLA Razavi · Electronics I & II": "courses/analog-ic/ucla-razavi-electronics.md"
+      - "MIT 6.012 · Microelectronic Devices & Circuits": "courses/analog-ic/mit-6012.md"
+      - "Caltech Hajimiri · Analog Circuit Design": "courses/analog-ic/caltech-hajimiri-analog.md"
+      - "Stanford EE 214B · gm/Id Analog IC Design": "courses/analog-ic/stanford-ee214b.md"
+      - "UCB EE 140 / 240B · Advanced Analog ICs": "courses/analog-ic/ucb-ee140-240.md"
+  - "Mixed-Signal ICs: ADC, PLL & PMIC":
+      - "courses/mixed-signal-ic/index.md"
+      - "Stanford EE 315 · Data Converters (ADC/DAC)": "courses/mixed-signal-ic/stanford-ee315-adc.md"
+      - "Schreier & Temes · Delta-Sigma Data Converters": "courses/mixed-signal-ic/delsig-oversampling-adc.md"
+      - "Razavi / UCB · Phase-Locked Loops (PLLs)": "courses/mixed-signal-ic/razavi-alon-pll.md"
+      - "TAMU ECEN 720 · High-Speed Wireline SerDes": "courses/mixed-signal-ic/tamu-palermo-serdes.md"
+      - "TAMU / Rincón-Mora · Power Management ICs (PMIC)": "courses/mixed-signal-ic/tamu-pmic-ldo-dcdc.md"
+  - "Digital Logic & Computer Architecture":
+      - "courses/digital-arch/index.md"
+      - "ETHZ DDCA · Digital Design & Architecture": "courses/digital-arch/ethz-ddca.md"
+      - "Nand2Tetris · From Nand to Tetris I & II": "courses/digital-arch/nand2tetris.md"
+      - "HDLBits · Interactive Verilog RTL Practice": "courses/digital-arch/hdlbits.md"
+      - "UCB CS 61C · Great Ideas in Architecture": "courses/digital-arch/ucb-cs61c.md"
+      - "MIT 6.004 · Computation Structures": "courses/digital-arch/mit-6004.md"
+      - "Cornell ECE 4750 · Computer Architecture": "courses/digital-arch/cornell-ece4750.md"
+      - "ETHZ Mutlu · Graduate Architecture & Memory": "courses/digital-arch/ethz-ca-mutlu.md"
+  - "Agile Silicon, FPGA & Open Tapeout":
+      - "courses/vlsi-fpga/index.md"
+      - "OSCPU YSYX & NVBoard · Full-Stack RISC-V SoC": "courses/vlsi-fpga/ysyx-oscpu.md"
+      - "UCB Chisel & Chipyard · Agile Hardware Design": "courses/vlsi-fpga/ucb-chisel-chipyard.md"
+      - "learn-fpga (FemtoRV) · RISC-V on Open FPGAs": "courses/vlsi-fpga/brunolevy-learn-fpga.md"
+      - "MIT 6.111 / 6.205 · Digital Systems Lab (FPGA)": "courses/vlsi-fpga/mit-6111.md"
+      - "Cornell ECE 5760 · FPGA SoC Acceleration": "courses/vlsi-fpga/cornell-ece5760.md"
+      - "MIT 6.375 · Constructive Architecture & Bluespec": "courses/vlsi-fpga/mit-6375.md"
+      - "TinyTapeout & LibreLane · Open RTL-to-GDSII": "courses/vlsi-fpga/tinytapeout-openlane.md"
+  - "EDA Algorithms, Verification & Security":
+      - "courses/eda-verification/index.md"
+      - "Rutenbar VLSI CAD · Logic to Layout": "courses/eda-verification/rutenbar-vlsi-cad.md"
+      - "UCSD CSE 241A · Static Timing & Physical Design": "courses/eda-verification/ucsd-sta-physical-design.md"
+      - "ZipCPU Formal · SystemVerilog Formal Verification": "courses/eda-verification/zipcpu-formal-verification.md"
+      - "ChipWhisperer · Hardware Security & Side Channels": "courses/eda-verification/hardware-security-chipwhisperer.md"
+      - "Analog Sizing Automation · Convex & Bayesian EDA": "courses/eda-verification/analog-eda-sizing-automation.md"
+  - "HW/SW Co-Design, Parallel & AI Silicon":
+      - "courses/hw-sw-codesign/index.md"
+      - "CMU 15-213 (CS:APP) · Computer Systems": "courses/hw-sw-codesign/cmu-15213-csapp.md"
+      - "MIT 6.1810 (xv6-riscv) · Operating System Kernel": "courses/hw-sw-codesign/mit-61810-xv6.md"
+      - "Stanford CS 149 · SIMD & GPU Parallel Computing": "courses/hw-sw-codesign/stanford-cs149-parallel.md"
+      - "MIT 6.5940 · TinyML & Efficient Deep Learning": "courses/hw-sw-codesign/mit-65940-tinyml.md"
+      - "Gemmini & MLC · Systolic Accelerators & TVM": "courses/hw-sw-codesign/ai-accelerator-gemmini-mlc.md"
+  - "Embedded Systems, RTOS & Linux Drivers":
+      - "courses/embedded/index.md"
+      - "Stanford CS 107E · Bare-Metal Raspberry Pi": "courses/embedded/stanford-cs107e.md"
+      - "UT Austin ECE 319K · ARM Cortex-M Interfacing": "courses/embedded/utaustin-ee319k.md"
+      - "Miro Samek · Modern Firmware & State Machines": "courses/embedded/quantumleaps-modern-embedded.md"
+      - "FreeRTOS & Zephyr · Real-Time OS Internals": "courses/embedded/freertos-zephyr-rtos.md"
+      - "UCB EECS 149 · Cyber-Physical Systems": "courses/embedded/ucb-eecs149.md"
+      - "Bootlin · Embedded Linux & Kernel Device Drivers": "courses/embedded/bootlin-embedded-linux.md"
+  - "High-Speed PCB, Signal Integrity & EMC":
+      - "courses/pcb-highspeed-hw/index.md"
+      - "Phil's Lab · Mixed-Signal 4-Layer KiCad PCB": "courses/pcb-highspeed-hw/philslab-kicad-stm32.md"
+      - "Bogatin & Feranec · Signal/Power Integrity (SI/PI)": "courses/pcb-highspeed-hw/bogatin-feranec-sipi.md"
+      - "Ott EMC · Grounding, Shielding & ESD Protection": "courses/pcb-highspeed-hw/emc-grounding-esd.md"
+      - "ADI AFE · Precision Conditioning & High-Res DAQ": "courses/pcb-highspeed-hw/precision-afe-daq.md"
+  - "Signals, Statistical DSP & Radar/Imaging":
+      - "courses/signals-dsp/index.md"
+      - "MIT RES.6-007 & UCB EE 120 · Signals & Systems": "courses/signals-dsp/mit-res6007.md"
+      - "Stanford EE 261 · The Fourier Transform": "courses/signals-dsp/stanford-ee261.md"
+      - "MIT RES.6-008 & UCB EE 123 · Digital Signal Processing": "courses/signals-dsp/mit-res6008-ee123.md"
+      - "MIT 6.011 · Statistical DSP, Wiener & Kalman": "courses/signals-dsp/mit-6011-stat-dsp.md"
+      - "TI mmWave · Array Processing & FMCW Radar DSP": "courses/signals-dsp/fmcw-radar-array-dsp.md"
+      - "Stanford / UCB · Medical Imaging & Compressed Sensing": "courses/signals-dsp/medical-imaging-mri-dsp.md"
+  - "Communications, Wireless MIMO & Networks":
+      - "courses/communications-wireless/index.md"
+      - "MIT 6.02 & 6.450 · Digital Communications": "courses/communications-wireless/mit-602-6450.md"
+      - "MacKay & MIT 6.050J · Information Theory & Coding": "courses/communications-wireless/mackay-itila.md"
+      - "UMD PySDR · Software-Defined Radio & Sync": "courses/communications-wireless/pysdr-lichtman.md"
+      - "Tse & Viswanath · Wireless Fading & OFDM": "courses/communications-wireless/tse-wireless-ofdm.md"
+      - "Björnson · Multi-Antenna & Massive MIMO": "courses/communications-wireless/bjornson-massive-mimo.md"
+      - "Stanford CS 144 · Computer Networking & C++ TCP": "courses/communications-wireless/stanford-cs144-networking.md"
+  - "Control Theory, Optimal Control & MPC":
+      - "courses/control-systems/index.md"
+      - "Brian Douglas & MIT 6.302 · Classical Feedback": "courses/control-systems/douglas-mit-6302.md"
+      - "Steve Brunton · State-Space Control & LQR/LQG": "courses/control-systems/brunton-control-bootcamp.md"
+      - "Stanford EE 263 · Linear Dynamical Systems": "courses/control-systems/stanford-ee263-lds.md"
+      - "CMU 16-745 · Optimal Control, Trajectory Opt & MPC": "courses/control-systems/cmu-16745-optimal-control.md"
+      - "MIT 6.832 · Underactuated Robotics (Drake)": "courses/control-systems/mit-6832-underactuated.md"
+      - "MIT 2.152 · Nonlinear, Lyapunov & Sliding-Mode": "courses/control-systems/mit-2152-nonlinear-control.md"
+  - "Robotics, SLAM Perception & Motor FOC":
+      - "courses/robotics-perception/index.md"
+      - "Northwestern ME 449 · Modern Robotics & Screw Theory": "courses/robotics-perception/lynch-modern-robotics.md"
+      - "ETHZ AMR & ROS 2 · Autonomous Mobile Robots": "courses/robotics-perception/ethz-amr-ros2.md"
+      - "Cyrill Stachniss · LiDAR/Visual Odometry & SLAM": "courses/robotics-perception/stachniss-slam.md"
+      - "UPenn MEAM 620 · Quadrotor Dynamics & SO(3) Control": "courses/robotics-perception/upenn-quadrotor-autonomy.md"
+      - "PMSM/BLDC FOC · Field-Oriented Motor Control": "courses/robotics-perception/foc-motor-control.md"
+  - "Electromagnetics, RFIC & Antenna Systems":
+      - "courses/em-rf-antennas/index.md"
+      - "MIT 6.013 · Electromagnetics and Applications": "courses/em-rf-antennas/mit-6013.md"
+      - "Pozar & scikit-rf · Microwave Networks & Smith Chart": "courses/em-rf-antennas/pozar-microwave-skrf.md"
+      - "UCLA Razavi · RF Microelectronics (RFIC)": "courses/em-rf-antennas/ucla-razavi-rfic.md"
+      - "Balanis & openEMS · Antennas, Arrays & 3D FDTD": "courses/em-rf-antennas/antenna-openems.md"
+      - "Schneider CEM · FDTD & Method of Moments in Python": "courses/em-rf-antennas/cem-fdtd-mom.md"
+      - "Optical & mmWave Front-Ends · TIAs & Silicon mmWave": "courses/em-rf-antennas/optical-mmwave-frontends.md"
+  - "Power Electronics, WBG & Power Grids":
+      - "courses/power-energy/index.md"
+      - "CU Boulder ECEN 5797 · Power Electronics": "courses/power-energy/cuboulder-ecen5797.md"
+      - "CU Boulder ECEN 5807 · Resonant LLC & SiC/GaN": "courses/power-energy/cuboulder-resonant-wbg.md"
+      - "CU Boulder ECEN 5817 · Digital Control of Power": "courses/power-energy/digital-power-control.md"
+      - "MIT 6.685 · Electric Machines & FEMM Magnetics": "courses/power-energy/mit-6685-electric-machines.md"
+      - "Grid-Tied Inverters · SOGI-PLL & LCL Active Damping": "courses/power-energy/grid-inverter-pll.md"
+      - "Power System Analysis · Power Flow & OPF (pandapower)": "courses/power-energy/power-systems-pandapower.md"
+  - "Postscript & Contributing": "postscript.md"

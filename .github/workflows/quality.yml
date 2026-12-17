@@ -40,8 +40,10 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --require-hashes -r requirements.lock
 
-      - name: Run bilingual structure and content quality tests
-        run: python -m pytest -q
+      - name: Build isolated Chinese and English sites in strict mode
+        run: |
+          python -m mkdocs build --config-file mkdocs.yml --strict --site-dir site
+          python -m mkdocs build --config-file mkdocs.en.yml --strict --site-dir site/en
 
-      - name: Build site with strict mode
-        run: python -m mkdocs build --strict --site-dir site
+      - name: Run bilingual structure, tone, and build-output verification tests
+        run: python -m pytest -q

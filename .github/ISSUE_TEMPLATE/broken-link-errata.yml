@@ -1,0 +1,19 @@
+name: "🔧 死链报修与技术勘误 / Broken Link or Technical Errata"
+description: "反馈失效的课程链接、公式/代码笔误或工具链配置报错"
+title: "[Errata] "
+labels: ["bug", "documentation"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 所在页面路径或链接 / Page Path or URL
+      placeholder: "例如：courses/analog-ic/stanford-ee214b/ 或 docs/tools/formal-symbiyosys.md"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题描述与建议修正 / Issue & Suggested Fix
+      description: "如果是链接失效，欢迎附上可用的 Wayback Machine 归档或新学期链接。"
+    validations:
+      required: true

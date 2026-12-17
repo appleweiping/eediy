@@ -1,127 +1,118 @@
-# EE 学习规划与路线图
+# EE 学习规划与全景路线图
 
-电子与计算机工程（EE / ECE）的知识树长得像一棵**粗壮树干 + 四大独立树冠**的橡树：大一到大二上半学期的**工程数学、电磁物理、电路分析、信号与系统、数字逻辑**是所有方向共享的共同语言；一旦跨过这五门地基课，模拟芯片设计、数字体系结构/VLSI、信号通信/控制机器人、嵌入式与电力电子便迅速分叉到截然不同的物理尺度与数学工具上。
+电子与计算机工程的课程先修链条比软件学科更长：微积分与线性代数决定你能不能看懂麦克斯韦方程和状态空间控制；器件物理和集总电路决定你能不能理解晶体管寄生电容；而晶体管开关延迟与互连 RC 又直接决定了数字芯片的静态时序收敛与处理器主频上限。
 
-因此，最高效的自学策略绝不是“把所有课平铺刷一遍”，而是：**用 4–6 个月打穿公共核心底盘，随后立刻选定一条主修专精路线（Track A–D）纵深突破，并把开源 EDA / 仿真项目跑通。**
-
----
-
-## 全局先修依赖图
+下面这张全景拓扑图把全书 **17 个专业章节** 浓缩为「数理底盘 $\to$ 核心基础分流 $\to$ 四大专精纵深主线」，帮你一眼看清每一步的前置依赖：
 
 ```mermaid
 flowchart TD
-    subgraph Foundations["1. 数学与物理地基"]
-        M1806["MIT 18.06 线性代数"]
-        M1803["MIT 18.03 常微分方程"]
-        M6041["MIT 6.041 概率系统"]
-        M802["MIT 8.02 电磁学"]
-        EE364A["Stanford EE 364A 凸优化"]
+    subgraph S0["第一层：数理与工程工具底盘"]
+        TOOLS["必学工具与开源芯片栈<br/>WSL2 / SPICE / Verilator / KiCad"]
+        MATH["数学基石<br/>MIT 18.06 线代 · 18.02 场论 · 18.03 微分方程"]
+        PROB["概率与优化<br/>MIT 6.041 概率 · Stanford EE 364A 凸优化"]
+        PHYS["电磁与物理基础<br/>MIT 8.02 电磁学"]
     end
 
-    subgraph Core["2. EE 四大公共主干"]
-        EE16["UCB EECS 16A/B 信息设备与系统"]
-        C6002["MIT 6.002 / GT ECE 2040 电路与电子"]
-        DDCA["ETHZ DDCA + HDLBits 数字逻辑与体系结构"]
-        SIG["MIT RES.6-007 & UCB EE 120 信号与系统"]
+    subgraph S1["第二层：EE / ECE 三大公共支柱"]
+        CIR["电路与模拟电子入门<br/>MIT 6.002 · UCB EECS 16A/B · MIT 6.101"]
+        DIG["数字逻辑与计算机体系结构<br/>ETHZ DDCA · HDLBits · UCB CS 61C"]
+        SIG["信号与系统 & 傅里叶分析<br/>MIT RES.6-007 / UCB EE 120 · Stanford EE 261"]
     end
 
-    subgraph AnalogTrack["Track A: 模拟 / 射频芯片"]
-        LAB6101["MIT 6.101 模电实验"]
-        RAZAVI["UCLA Razavi 电子学 I/II & MIT 6.012 器件"]
-        HAJ["Caltech Hajimiri 模拟设计精髓"]
-        IC["Stanford EE 214B (gm/Id) & UCB EE 140/240B"]
-        RF["MIT 6.013 电磁场 → Razavi RF & PySDR"]
+    subgraph T1["主线一：器件、模拟/射频芯片与高速硬件"]
+        SEMI["半导体物理、光电与 MEMS<br/>Purdue ECE 606 · UCB EE 130 · UBC 硅光"]
+        ANA["模拟集成电路核心<br/>Razavi · Hajimiri · Stanford EE 214B gm/Id"]
+        MSIC["混合信号芯片进阶<br/>EE 315 ADC · Delta-Sigma · PLL · SerDes · PMIC"]
+        EMRF["电磁场、微波射频与天线<br/>MIT 6.013 · Pozar 微波 · Razavi RFIC · openEMS"]
+        PCB["高速 PCB、信号完整性与 EMC<br/>Phil's Lab · Bogatin SI/PI · Ott EMC · 精密 AFE"]
     end
 
-    subgraph DigitalTrack["Track B: 数字系统 / 体系结构 / 流片"]
-        N2T["Nand2Tetris / MIT 6.004"]
-        ARCH["UCB CS 61C → Cornell ECE 4750"]
-        FPGA["MIT 6.111 & Cornell ECE 5760 FPGA SoC"]
-        ASIC["MIT 6.375 → TinyTapeout / OpenROAD 流片"]
+    subgraph T2["主线二：敏捷造芯、FPGA、EDA 与软硬协同"]
+        VLSI["现代敏捷造芯、FPGA 与开源流片<br/>一生一芯 YSYX · Chisel/Chipyard · TinyTapeout"]
+        EDA["EDA 算法、形式化验证与硬件安全<br/>Rutenbar CAD · UCSD STA · ZipCPU Formal · 模拟综合"]
+        HWSW["软硬协同、并行与 AI 芯片加速<br/>CS:APP · MIT 6.1810 xv6 · CS 149 · TinyML · Gemmini"]
     end
 
-    subgraph SignalControlTrack["Track C: DSP / 通信 / 控制与机器人"]
-        FFT["Stanford EE 261 傅里叶 → UCB EE 123 DSP"]
-        COMMS["MIT 6.02/6.450 数字通信 & MacKay 信息论"]
-        CTRL["Control Bootcamp & MIT 6.302 反馈控制"]
-        ROBO["MIT 6.832 欠驱动机器人 & ETHZ AMR / ROS 2"]
+    subgraph T3["主线三：信号推断、无线通信与网络"]
+        DSP["数字信号处理、统计推断与雷达成像<br/>EE 123 DSP · MIT 6.011 维纳/卡尔曼 · FMCW 雷达"]
+        COMM["现代通信、SDR 与无线 Massive MIMO<br/>MIT 6.02 · MacKay 信息论 · PySDR · Tse OFDM · MIMO"]
     end
 
-    subgraph EmbeddedPowerTrack["Track D: 嵌入式 / CPS / 电力电子"]
-        EMB["Stanford CS 107E 裸机 & UT EE 319K ARM"]
-        CPS["UCB EECS 149 信息物理系统"]
-        PWR["CU Boulder ECEN 5797 电力电子"]
+    subgraph T4["主线四：嵌入式、反馈/最优控制、机器人与电力能源"]
+        EMB["嵌入式系统、RTOS 与 Linux 驱动<br/>CS 107E · FreeRTOS/Zephyr · EECS 149 · Bootlin"]
+        CTRL["控制理论、最优控制与轨迹规划<br/>MIT 6.302 · Brunton 状态空间 · CMU 16-745 MPC · 欠驱动"]
+        ROBO["机器人运动学、SLAM 感知与电机 FOC<br/>Modern Robotics · ROS 2 · Stachniss SLAM · 电机 FOC"]
+        PWR["电力电子、宽禁带变换器与电力系统<br/>CU Boulder 5797/5807/5817 · 电机学 · 并网逆变 · 电网潮流"]
     end
 
-    M1806 --> EE16
-    M1803 --> C6002
-    M802 --> C6002
-    M1803 --> SIG
-    M1806 --> SIG
-    M1806 --> EE364A
+    TOOLS --> CIR & DIG & SIG
+    MATH --> CIR & SIG & CTRL
+    PHYS --> CIR & SEMI & EMRF
+    PROB --> DSP & COMM & EDA
 
-    C6002 --> LAB6101 --> RAZAVI --> HAJ --> IC
-    M802 --> RF
-    RAZAVI --> RF
+    CIR --> SEMI & ANA & PCB & PWR & EMB
+    SEMI --> ANA & EMRF
+    ANA --> MSIC & EMRF
+    CIR & EMRF --> PCB
 
-    DDCA --> N2T --> ARCH --> ASIC
-    DDCA --> FPGA --> ASIC
+    DIG --> VLSI & EDA & HWSW & EMB
+    VLSI --> EDA & HWSW
+    ANA & PROB --> EDA
 
-    SIG --> FFT --> COMMS
-    M6041 --> COMMS
-    SIG --> CTRL --> ROBO
-    EE364A --> ROBO
-
-    DDCA --> EMB --> CPS
-    C6002 --> PWR
-    CTRL --> PWR
+    SIG --> DSP & COMM & CTRL
+    DSP --> COMM & ROBO
+    EMB & CTRL --> ROBO & PWR
 ```
 
 ---
 
-## 阶段零：破冰起步（给零基础或跨专业同学的最小集）
+## 四大专精主线深度拆解
 
-如果你来自纯软件背景或刚上大一，面对微积分、麦克斯韦方程组和密密麻麻的晶体管网表感到无从下手，推荐先走这条**最快建立正反馈的 4 门最小闭环**：
+### 主线一：模拟 / 混合信号 / 射频芯片与高速板级硬件（物理层硬功夫）
 
-1. **[MIT 18.06 线性代数](courses/math-physics/mit-1806.md)** + **[UCB EECS 16A/B 信息设备与系统](courses/circuits/ucb-ee16ab.md)**：伯克利用电容触摸屏、图像压缩重构、GPS 扩频相关定位和卡尔曼滤波小车，把枯燥的矩阵和基尔霍夫定律串成了看得见摸得着的 Python + 电路实验。
-2. **[Nand2Tetris](courses/digital-arch/nand2tetris.md)** → **[ETHZ DDCA](courses/digital-arch/ethz-ddca.md)** + **[HDLBits](courses/digital-arch/hdlbits.md)**：两周内打通“与非门 → ALU → RISC-V 流水线 CPU → 汇编与编译器”的全栈认知，再通过 HDLBits 养成真正的硬件并行时序思维（彻底戒掉把 Verilog 当 C 语言写的毛病）。
-3. **[MIT 6.002 电路与电子学](courses/circuits/mit-6002.md)**（配合 `LTspice`）：理解集总参数抽象（Lumped-Matter Discipline），看懂同一个 MOSFET 如何既能当数字开关又能当小信号模拟放大器。
+这条线和真实物理世界的噪声、非线性、寄生效应正面交锋，经验壁垒极高，越往后越吃香。
+
+1. **打底期**：在学完 [MIT 6.002](courses/circuits/mit-6002.md) 与 [MIT 8.02](courses/math-physics/mit-802.md) 后，先通过 [MIT 6.101](courses/circuits/mit-6101.md) 和 [TI Precision Labs 精密运放实战](courses/circuits/ti-precision-labs-opamps.md) 把分立运放的失调、容性负载自激与电源退耦调顺；同时用 [UCB EE 130 现代集成电路器件](courses/semiconductor-photonics/ucb-ee130-devices.md) 搞懂短沟道效应与 MOS 电容特性。
+2. **模拟 IC 核心突破**：先看 [UCLA Razavi 微电子 I/II](courses/analog-ic/ucla-razavi-electronics.md) 建立电流镜、共源共栅、差分对与反馈稳定性的拓扑直觉；紧接着用 [Caltech Hajimiri](courses/analog-ic/caltech-hajimiri-analog.md) 的零值时间常数法（ZVTC）升级多极点电路手算眼力；最后必须进入 [Stanford EE 214B](courses/analog-ic/stanford-ee214b.md)，结合 [开源模拟 IC 全流程 (`SKY130` + `xschem`)](tools/analog-spice-sky130.md) 掌握工业界真正使用的 **$g_m/I_D$ 查表正向设计法**。
+3. **混合信号、射频与高速板级分化**：
+   - 往**数据转换器与高速接口芯片**走：[Stanford EE 315 (ADC/DAC)](courses/mixed-signal-ic/stanford-ee315-adc.md) $\to$ [Delta-Sigma 转换器](courses/mixed-signal-ic/delsig-oversampling-adc.md) / [锁相环 PLL](courses/mixed-signal-ic/razavi-alon-pll.md) $\to$ [TAMU ECEN 720 高速 SerDes](courses/mixed-signal-ic/tamu-palermo-serdes.md) 或 [电源管理芯片 PMIC](courses/mixed-signal-ic/tamu-pmic-ldo-dcdc.md)。
+   - 往**射频微波与天线**走：[MIT 6.013 电磁场应用](courses/em-rf-antennas/mit-6013.md) $\to$ [Pozar 微波工程与 `scikit-rf`](courses/em-rf-antennas/pozar-microwave-skrf.md) $\to$ [UCLA Razavi 射频微电子 (RFIC)](courses/em-rf-antennas/ucla-razavi-rfic.md) / [`openEMS` 天线与相控阵仿真](courses/em-rf-antennas/antenna-openems.md)。
+   - 往**单板硬件架构师**走：[Phil's Lab 四层板实战](courses/pcb-highspeed-hw/philslab-kicad-stm32.md) $\to$ [Bogatin 信号与电源完整性 (SI/PI)](courses/pcb-highspeed-hw/bogatin-feranec-sipi.md) $\to$ [Ott 硬件 EMC 与接地防护](courses/pcb-highspeed-hw/emc-grounding-esd.md) $\to$ [ADI 精密微弱信号前端 AFE](courses/pcb-highspeed-hw/precision-afe-daq.md)。
 
 ---
 
-## 四大专精方向路线详解
+### 主线二：计算机体系结构、敏捷造芯、EDA 验证与 AI 算力芯片（数字硅片全栈）
 
-### Track A：模拟、混合信号与射频集成电路 (Analog / AMS / RF IC)
+这是计算机工程（CE）与微电子交叉最紧密的方向，也是开源软件与开源芯片工具链最成熟的主战场。
 
-这是芯片设计里最讲究物理直觉与工程折中（Noise–Power–Speed–Linearity 八边形博弈）的硬核路线：
+1. **RTL 与微架构底盘**：新手从 [Nand2Tetris](courses/digital-arch/nand2tetris.md) 或 [ETHZ DDCA](courses/digital-arch/ethz-ddca.md) 入门，同时把 [HDLBits](courses/digital-arch/hdlbits.md) 刷熟纠正“拿软件 C 循环思维写硬件电路”的坏习惯；接着用 [UCB CS 61C](courses/digital-arch/ucb-cs61c.md) 和 [Cornell ECE 4750](courses/digital-arch/cornell-ece4750.md) 掌握五级流水线冒险转发、多级 Cache 与多核片上互连验证。
+2. **全栈造芯、FPGA 与真实 GDSII 流片**：
+   - 想亲手写出能启动操作系统的复杂 RISC-V SoC：直奔 [一生一芯 (YSYX) & 南大 NVBoard](courses/vlsi-fpga/ysyx-oscpu.md)，或体验 [UCB Chisel & Chipyard 敏捷硬件生成](courses/vlsi-fpga/ucb-chisel-chipyard.md)。
+   - 想锤炼 FPGA 外设时序与硬件加速：[learn-fpga (FemtoRV)](courses/vlsi-fpga/brunolevy-learn-fpga.md) $\to$ [MIT 6.111 / 6.205](courses/vlsi-fpga/mit-6111.md) $\to$ [Cornell ECE 5760](courses/vlsi-fpga/cornell-ece5760.md)。
+   - 想打通数字后端物理实现并拿回真芯片：[TinyTapeout & LibreLane 开源 RTL-to-GDSII](courses/vlsi-fpga/tinytapeout-openlane.md)。
+3. **EDA 算法、形式化验证与软硬协同加速（高阶护城河）**：
+   - **EDA 与零漏检验证**：[Rutenbar VLSI CAD（逻辑综合与布局布线算法）](courses/eda-verification/rutenbar-vlsi-cad.md) + [UCSD CSE 241A 静态时序分析 STA](courses/eda-verification/ucsd-sta-physical-design.md) + [ZipCPU SystemVerilog 形式化验证](courses/eda-verification/zipcpu-formal-verification.md) +（模拟交叉）[模拟电路自动化综合](courses/eda-verification/analog-eda-sizing-automation.md)。
+   - **系统内核与 AI 加速器**：[MIT 6.1810 (`xv6-riscv`)](courses/hw-sw-codesign/mit-61810-xv6.md) + [ETHZ Mutlu 高级体系结构与 DRAM 内存仿真](courses/digital-arch/ethz-ca-mutlu.md) + [Stanford CS 149 并行与 GPU 架构](courses/hw-sw-codesign/stanford-cs149-parallel.md) + [MIT 6.5940 TinyML](courses/hw-sw-codesign/mit-65940-tinyml.md) + [Gemmini 脉动阵列与 MLC 编译](courses/hw-sw-codesign/ai-accelerator-gemmini-mlc.md)。
 
-1. **电路与分立元件手感**：[MIT 6.002](courses/circuits/mit-6002.md)（或基本功扎实的 [Georgia Tech ECE 2040](courses/circuits/gt-linear-circuits.md)）→ [MIT 6.101 模拟电子实验](courses/circuits/mit-6101.md)（在 `LTspice` 里亲手调通偏置、运放反馈稳定性和开关电源）。
-2. **晶体管物理与拉扎维基本功**：同步推进 [MIT 6.012 微电子器件](courses/analog-ic/mit-6012.md) 与 **[UCLA Razavi 电子学 I & II](courses/analog-ic/ucla-razavi-electronics.md)**（拉扎维本尊黑板手推共源/共栅/共漏、Cascode、差分对、电流镜与频率响应，必刷神课）。
-3. **大师高阶直觉与现代纳米 CMOS 设计**：看 **[Caltech Hajimiri 模拟设计](courses/analog-ic/caltech-hajimiri-analog.md)** 掌握时间常数法（ZVT/TTC）与噪声物理本质；随后进入 **[Stanford EE 214B ($g_m/I_D$ 现代模拟 IC)](courses/analog-ic/stanford-ee214b.md)** 与 **[UCB EE 140 / 240B](courses/analog-ic/ucb-ee140-240.md)**——彻底告别在 130nm 以下早已失效的手算平方律公式，结合本指南的 **[xschem + ngspice + SKY130 工具教程](tools/analog-spice-sky130.md)** 完成真实工艺角下的 OTA、带隙基准与高速比较器设计。
-4. **向高频与射频延伸**：补齐 [MIT 6.013 电磁场与传输线](courses/em-rf-power/mit-6013.md)，进入 **[UCLA Razavi RF Microelectronics & PySDR](courses/em-rf-power/razavi-rf-pysdr.md)**，打通噪声系数、IIP3 线性度、LNA、混频器与锁相环（PLL）。
+---
 
-### Track B：数字系统、计算机体系结构与开源数字芯片 (Digital / Architecture / VLSI)
+### 主线三：统计信号处理、软件无线电（SDR）、雷达成像与现代无线通信
 
-适合热爱 CPU 微架构、硬件加速器（AI/图形/密码学加速）、FPGA SoC 与数字后端（RTL-to-GDSII）的学习者：
+如果只看课本公式，信号与通信很容易沦为枯燥的积分变换；一旦接上 Python、`PySDR` 和真实 IQ 采样数据，你会发现它是数学美感与工程实用结合得最紧密的学科之一。
 
-1. **数字逻辑与 Verilog 基本功**：[ETHZ DDCA (Onur Mutlu)](courses/digital-arch/ethz-ddca.md) + [HDLBits 在线刷题](courses/digital-arch/hdlbits.md)（建立坚实的组合/时序逻辑、建立保持时间与有限状态机功底）。
-2. **RISC-V 微架构进阶三连**：先刷 [UCB CS 61C](courses/digital-arch/ucb-cs61c.md) 或 [MIT 6.004](courses/digital-arch/mit-6004.md) 亲手搭出带数据旁路转发的五级流水线 RISC-V 核；接着强烈推荐 **[Cornell ECE 4750](courses/digital-arch/cornell-ece4750.md)**——这是全网极少数系统讲授工业级模块化 RTL 验证（测试向量、断言、流水线—Cache—多核片上网络全链路联调）的宝藏课。
-3. **FPGA 复杂系统实战**：通过 [MIT 6.111 / 6.205](courses/vlsi-fpga/mit-6111.md) 攻克跨时钟域（CDC）、AXI 流式握手机制与片上 BRAM 时序收敛；再用 [Cornell ECE 5760](courses/vlsi-fpga/cornell-ece5760.md) 体验定点硬件加速器的极致吞吐设计。
-4. **高层次综合与真实流片**：学习 [MIT 6.375 复杂数字系统](courses/vlsi-fpga/mit-6375.md) 的 PPA（功耗、性能、面积）权衡思想，最后跟着 **[TinyTapeout & OpenLane](courses/vlsi-fpga/tinytapeout-openlane.md)** 与 **[OpenROAD 数字流片工具指南](tools/digital-rtl-openroad.md)**，用 `Yosys + OpenROAD + KLayout` 把你的 Verilog 跑成通过 DRC/LVS 与静态时序分析（OpenSTA）的 GDSII 版图。
+1. **频域与离散信号底盘**：[MIT RES.6-007 & UCB EE 120](courses/signals-dsp/mit-res6007.md) $\to$ [Stanford EE 261 傅里叶变换](courses/signals-dsp/stanford-ee261.md) $\to$ [MIT RES.6-008 & UCB EE 123 数字信号处理](courses/signals-dsp/mit-res6008-ee123.md)。
+2. **随机推断与雷达/成像纵深**：通过 [MIT 6.041 概率](courses/math-physics/mit-6041.md) 与 [MIT 6.011 统计信号处理](courses/signals-dsp/mit-6011-stat-dsp.md) 掌握功率谱密度、维纳滤波与卡尔曼估计；随后向 [FMCW 毫米波雷达与阵列波束测向](courses/signals-dsp/fmcw-radar-array-dsp.md) 或 [医学 MRI $k$ 空间与压缩感知重建](courses/signals-dsp/medical-imaging-mri-dsp.md) 延伸。
+3. **现代数字通信与 5G/6G 无线物理层**：[MIT 6.02 & 6.450 数字通信](courses/communications-wireless/mit-602-6450.md) + [MacKay 信息论与 LDPC 编码](courses/communications-wireless/mackay-itila.md) 建立香农容量标尺；用 [`PySDR` 软件定义无线电实战](courses/communications-wireless/pysdr-lichtman.md) 亲手写出载波 Costas 环与符号定时同步；最后攻克 [Tse 无线衰落信道与 OFDM](courses/communications-wireless/tse-wireless-ofdm.md)、[Björnson Massive MIMO 多天线通信](courses/communications-wireless/bjornson-massive-mimo.md) 及 [Stanford CS 144 网络协议栈](courses/communications-wireless/stanford-cs144-networking.md)。
 
-### Track C：信号处理、现代通信、优化与机器人控制 (Signals / Comms / Control / Robotics)
+---
 
-这是数学味最浓、与现代机器学习和具身智能（Embodied AI）交叉最紧密的路线：
+### 主线四：嵌入式实时系统、现代/最优控制、机器人感知与电力能源
 
-1. **数学双翼**：除了 [18.06 线性代数](courses/math-physics/mit-1806.md) 与 [18.03 微分方程](courses/math-physics/mit-1803.md)，必须拿下 [MIT 6.041 概率系统](courses/math-physics/mit-6041.md) 与 **[Stanford EE 364A 凸优化 (Stephen Boyd)](courses/math-physics/stanford-ee364a.md)**——现代波束成形、压缩感知、MPC 轨迹规划本质上全都在解凸优化或序列凸规划。
-2. **信号与 DSP 主干**：[MIT RES.6-007 & UCB EE 120 信号与系统](courses/signals-comms/mit-res6007.md) → [Stanford EE 261 傅里叶变换](courses/signals-comms/stanford-ee261.md)（把对偶性、冲击串采样和二维频谱讲得如艺术品一般透彻）→ **[MIT RES.6-008 & UCB EE 123 数字信号处理](courses/signals-comms/mit-res6008-ee123.md)**（用百元 RTL-SDR 接收真实无线电信号并用 Python 实时解调 FM 广播与数字信标）。
-3. **数字通信与信息论分支**：[MIT 6.02 & 6.450 数字通信](courses/signals-comms/mit-602-6450.md)（码间串扰、眼图、匹配滤波、QAM 与维特比译码）+ **[MacKay 信息论与编码推理](courses/signals-comms/mackay-itila.md)**（手写算术编码与 LDPC 因子图置信传播译码）。
-4. **现代控制与机器人分支**：[Control Bootcamp & MIT 6.302](courses/control-robotics/brunton-control-6302.md)（打通经典频域环路整形与现代状态空间 LQR/Kalman）→ **[MIT 6.832 欠驱动机器人 (Russ Tedrake)](courses/control-robotics/mit-6832.md)**（在开源 Drake 引擎里实现倒立摆摆起、李雅普诺夫稳定域验证与轨迹优化）→ **[ETHZ 自主移动机器人 & ROS 2](courses/control-robotics/ethz-amr-ros2.md)**（里程计、EKF/粒子滤波 SLAM 与运动规划）。
+这条线让代码真正驱动物理世界的电机、无人机、移动机器人与电能变换网络。
 
-### Track D：嵌入式系统、信息物理系统与电力电子 (Embedded / CPS / Power Electronics)
-
-适合想亲手造出物理世界可靠运转的飞控、电机驱动、电源变换器与物联网终端的工程师：
-
-1. **彻底剥离黑盒库函数的裸机功底**：强烈建议先刷 **[Stanford CS 107E](courses/embedded/stanford-cs107e.md)**——不靠任何操作系统、不调任何臃肿的官方 HAL 库，直接翻芯片手册写链接脚本、配寄存器、写中断驱动与图形终端；再配合 **[UT Austin EE 319K](courses/embedded/utaustin-ee319k.md)** 掌握 ARM Cortex-M 上的 ADC/DAC 采样、定时器中断与实时多任务调度。
-2. **硬实时与形式化系统视角**：进修 **[UCB EECS 149 信息物理系统](courses/embedded/ucb-eecs149.md)**，理解连续物理动力学与离散软件状态机耦合时的延迟抖动、优先级反转（Priority Inversion）与时序逻辑形式化验证。
-3. **能量转换与硬件制板闭环**：配合 **[KiCad PCB 与桌面硬件指南](tools/pcb-bench-embedded.md)** 掌握四层板原理图、功率回路布局与信号完整性；深入 **[CU Boulder ECEN 5797 电力电子学 (Robert Erickson)](courses/em-rf-power/cuboulder-power-electronics.md)**，在 `LTspice` 里完成 Buck / Boost / Flyback 开关电源的伏秒平衡推导、状态空间平均小信号建模与闭环补偿器设计。
+1. **嵌入式固件、RTOS 与 Linux 驱动底座**：从 [Stanford CS 107E 裸机](courses/embedded/stanford-cs107e.md) 或 [UT Austin ECE 319K](courses/embedded/utaustin-ee319k.md) 起步 $\to$ [Miro Samek 事件驱动状态机固件](courses/embedded/quantumleaps-modern-embedded.md) $\to$ [FreeRTOS & Zephyr 实时内核](courses/embedded/freertos-zephyr-rtos.md) $\to$ [UCB EECS 149 信息物理系统](courses/embedded/ucb-eecs149.md) 与 [Bootlin 嵌入式 Linux 内核驱动](courses/embedded/bootlin-embedded-linux.md)。
+2. **从频域 PID 到现代轨迹优化 MPC 与具身机器人**：
+   - 控制理论进阶链：[Brian Douglas & MIT 6.302 频域控制](courses/control-systems/douglas-mit-6302.md) $\to$ [Steve Brunton 状态空间与 LQR/LQG](courses/control-systems/brunton-control-bootcamp.md) / [Stanford EE 263](courses/control-systems/stanford-ee263-lds.md) $\to$ [CMU 16-745 最优控制与 MPC](courses/control-systems/cmu-16745-optimal-control.md) + [MIT 6.832 欠驱动机器人 (`Drake`)](courses/control-systems/mit-6832-underactuated.md) + [MIT 2.152 非线性与滑模控制](courses/control-systems/mit-2152-nonlinear-control.md)。
+   - 机器人全栈闭环：[Modern Robotics 旋量运动学](courses/robotics-perception/lynch-modern-robotics.md) + [ETHZ 移动机器人与 ROS 2](courses/robotics-perception/ethz-amr-ros2.md) + [Stachniss 图优化 SLAM](courses/robotics-perception/stachniss-slam.md) + [UPenn 四旋翼几何飞控](courses/robotics-perception/upenn-quadrotor-autonomy.md) + **连接控制算法与物理转矩的最后一公里** [PMSM/BLDC 电机 FOC 矢量控制](courses/robotics-perception/foc-motor-control.md)。
+3. **现代电力电子、宽禁带（SiC/GaN）与智能电网**：
+   - 以 [CU Boulder ECEN 5797 开关电源基础](courses/power-energy/cuboulder-ecen5797.md) 为起点（需要电路暂态与经典频域相位裕度先修），进阶至 [ECEN 5807 谐振软开关 LLC 与 SiC/GaN 驱动](courses/power-energy/cuboulder-resonant-wbg.md) 和 [ECEN 5817 数字电源离散控制](courses/power-energy/digital-power-control.md)；向电机与宏观电网延伸则配合 [MIT 6.685 电机学](courses/power-energy/mit-6685-electric-machines.md)、[新能源并网逆变器锁相与阻尼](courses/power-energy/grid-inverter-pll.md) 及 [`pandapower` 现代电力系统潮流与最优潮流](courses/power-energy/power-systems-pandapower.md)。

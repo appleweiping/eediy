@@ -1,51 +1,64 @@
 site_name: EEDIY · 电子与计算机工程自学指南
-site_description: 对标 CS自学指南 (csdiy.wiki) 的双语电子与计算机工程（EE / ECE）公开课、开源流片与实验自学指南
+site_description: 对标 CS自学指南 (csdiy.wiki) 的双语电子与计算机工程（EE / ECE）公开课、开源流片与桌面实验自学指南
 site_author: Weiping Yan
 site_url: https://appleweiping.github.io/eediy/
 repo_url: https://github.com/appleweiping/eediy
 repo_name: appleweiping/eediy
 edit_uri: edit/main/docs/
-copyright: Copyright &copy; 2026 Weiping Yan (CC BY 4.0 / MIT)
+copyright: 'Copyright &copy; 2026 <a href="https://appleweiping.github.io/" target="_blank" rel="noopener noreferrer">Weiping Yan</a> (CC BY-NC-SA 4.0 / MIT)'
 
 docs_dir: docs
 site_dir: site
 use_directory_urls: true
 strict: true
+exclude_docs: |
+  en/
 
 theme:
   name: material
   custom_dir: overrides
   language: zh
-  logo: assets/images/eediy-mark.png
-  favicon: assets/images/eediy-mark.png
+  static_templates:
+    - 404.html
+  logo: assets/images/eediy-logo.svg
+  favicon: assets/images/eediy-logo.svg
+  include_search_page: false
+  search_index_only: true
   font:
-    text: Lato
+    text: Roboto Slab
     code: Roboto Mono
   features:
+    - header.autohide
     - navigation.tracking
+    - navigation.indexes
     - navigation.top
+    - navigation.footer
     - search.highlight
     - search.share
     - search.suggest
     - content.code.copy
     - content.code.annotate
+    - content.action.edit
+    - content.action.view
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: indigo
+      primary: light blue
+      accent: deep purple
       toggle:
         icon: material/weather-sunny
-        name: 切换至深色 / Switch to dark mode
+        name: 切换至深色模式
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
-      accent: indigo
+      primary: cyan
+      accent: deep purple
       toggle:
         icon: material/weather-night
-        name: 切换至浅色 / Switch to light mode
+        name: 切换至浅色模式
   icon:
     repo: fontawesome/brands/github
+    edit: material/pencil
+    view: material/eye
 
 plugins:
   - search:
@@ -99,126 +112,163 @@ extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/appleweiping/eediy
+    - icon: fontawesome/solid/globe
+      link: https://appleweiping.github.io/
   alternate:
     - name: 简体中文
-      link: /
+      link: /eediy/
       lang: zh-Hans
     - name: English
-      link: /en/
+      link: /eediy/en/
       lang: en
 
 nav:
-  - "中文":
-      - "前言": "index.md"
-      - "EE 学习规划与路线图": "roadmap.md"
-      - "必学工具与开源芯片栈":
-          - "工具栈总览": "tools/index.md"
-          - "SPICE 与 SKY130 开源模拟 IC": "tools/analog-spice-sky130.md"
-          - "Verilog 验证与 OpenROAD 数字流片": "tools/digital-rtl-openroad.md"
-          - "KiCad PCB 与百元桌面硬件实验室": "tools/pcb-bench-embedded.md"
-          - "工程计算、SDR 与 ROS 2 仿真": "tools/scientific-sdr-robotics.md"
-      - "好书推荐": "books.md"
-      - "数学与物理基石":
-          - "MIT 18.06 · 线性代数": "courses/math-physics/mit-1806.md"
-          - "MIT 18.03 · 常微分方程": "courses/math-physics/mit-1803.md"
-          - "MIT 6.041 · 概率系统分析": "courses/math-physics/mit-6041.md"
-          - "Stanford EE 364A · 凸优化": "courses/math-physics/stanford-ee364a.md"
-          - "MIT 8.02 · 电磁学物理基础": "courses/math-physics/mit-802.md"
-      - "电路与电子学入门":
-          - "MIT 6.002 · 电路与电子学": "courses/circuits/mit-6002.md"
-          - "UCB EECS 16A/B · 信息设备与系统设计": "courses/circuits/ucb-ee16ab.md"
-          - "Georgia Tech ECE 2040 · 线性电路分析": "courses/circuits/gt-linear-circuits.md"
-          - "MIT 6.101 · 模拟电子实验": "courses/circuits/mit-6101.md"
-      - "微电子与模拟集成电路":
-          - "UCLA Razavi · 电子学 I & II": "courses/analog-ic/ucla-razavi-electronics.md"
-          - "MIT 6.012 · 微电子器件与电路": "courses/analog-ic/mit-6012.md"
-          - "Caltech Hajimiri · 模拟电路设计精髓": "courses/analog-ic/caltech-hajimiri-analog.md"
-          - "Stanford EE 214B · gm/Id 现代模拟 IC 设计": "courses/analog-ic/stanford-ee214b.md"
-          - "UCB EE 140 / 240B · 模拟与混合信号集成电路": "courses/analog-ic/ucb-ee140-240.md"
-      - "数字逻辑与计算机体系结构":
-          - "ETHZ DDCA · 数字设计与计算机体系结构": "courses/digital-arch/ethz-ddca.md"
-          - "Nand2Tetris · 从与非门到现代计算机": "courses/digital-arch/nand2tetris.md"
-          - "HDLBits · Verilog 在线刷题与硬件思维": "courses/digital-arch/hdlbits.md"
-          - "UCB CS 61C · 计算机体系结构核心思想": "courses/digital-arch/ucb-cs61c.md"
-          - "MIT 6.004 · 计算结构": "courses/digital-arch/mit-6004.md"
-          - "Cornell ECE 4750 · 现代计算机体系结构与验证": "courses/digital-arch/cornell-ece4750.md"
-      - "数字 VLSI、FPGA 与开源流片":
-          - "MIT 6.111 / 6.205 · FPGA 数字系统实验": "courses/vlsi-fpga/mit-6111.md"
-          - "Cornell ECE 5760 · FPGA 片上系统硬件加速": "courses/vlsi-fpga/cornell-ece5760.md"
-          - "MIT 6.375 · 复杂数字系统与高层次综合": "courses/vlsi-fpga/mit-6375.md"
-          - "TinyTapeout & OpenLane · 开源 RTL-to-GDSII 流片": "courses/vlsi-fpga/tinytapeout-openlane.md"
-      - "嵌入式与信息物理系统":
-          - "Stanford CS 107E · 裸机计算机系统构建": "courses/embedded/stanford-cs107e.md"
-          - "UT Austin EE 319K · ARM 嵌入式系统实战": "courses/embedded/utaustin-ee319k.md"
-          - "UCB EECS 149 · 嵌入式与信息物理系统": "courses/embedded/ucb-eecs149.md"
-      - "信号、通信与信息论":
-          - "MIT RES.6-007 & UCB EE 120 · 信号与系统": "courses/signals-comms/mit-res6007.md"
-          - "Stanford EE 261 · 傅里叶变换及其应用": "courses/signals-comms/stanford-ee261.md"
-          - "MIT RES.6-008 & UCB EE 123 · 数字信号处理": "courses/signals-comms/mit-res6008-ee123.md"
-          - "MIT 6.02 & 6.450 · 数字通信原理": "courses/signals-comms/mit-602-6450.md"
-          - "MacKay & MIT 6.050J · 信息论与编码推理": "courses/signals-comms/mackay-itila.md"
-      - "控制理论与机器人":
-          - "Control Bootcamp & MIT 6.302 · 反馈控制": "courses/control-robotics/brunton-control-6302.md"
-          - "MIT 6.832 · 欠驱动机器人学": "courses/control-robotics/mit-6832.md"
-          - "ETHZ AMR & ROS 2 · 自主移动机器人": "courses/control-robotics/ethz-amr-ros2.md"
-      - "电磁、射频与电力电子":
-          - "MIT 6.013 · 电磁场与波应用": "courses/em-rf-power/mit-6013.md"
-          - "UCLA Razavi RF & PySDR · 射频微电子与软件无线电": "courses/em-rf-power/razavi-rf-pysdr.md"
-          - "CU Boulder ECEN 5797 · 电力电子学基础": "courses/em-rf-power/cuboulder-power-electronics.md"
-  - "English":
-      - "Preface": "en/index.md"
-      - "EE Learning Roadmap": "en/roadmap.md"
-      - "Essential Tools & Open Silicon":
-          - "Toolchains Overview": "en/tools/index.md"
-          - "SPICE & SKY130 Analog IC Flow": "en/tools/analog-spice-sky130.md"
-          - "Verilog Verification & OpenROAD ASIC Flow": "en/tools/digital-rtl-openroad.md"
-          - "KiCad PCB & Budget Home Bench": "en/tools/pcb-bench-embedded.md"
-          - "Scientific Computing, SDR & ROS 2": "en/tools/scientific-sdr-robotics.md"
-      - "Recommended Books": "en/books.md"
-      - "Math & Physics Foundations":
-          - "MIT 18.06 · Linear Algebra": "en/courses/math-physics/mit-1806.md"
-          - "MIT 18.03 · Differential Equations": "en/courses/math-physics/mit-1803.md"
-          - "MIT 6.041 · Probabilistic Systems Analysis": "en/courses/math-physics/mit-6041.md"
-          - "Stanford EE 364A · Convex Optimization": "en/courses/math-physics/stanford-ee364a.md"
-          - "MIT 8.02 · Electricity and Magnetism": "en/courses/math-physics/mit-802.md"
-      - "Circuits & Intro Electronics":
-          - "MIT 6.002 · Circuits and Electronics": "en/courses/circuits/mit-6002.md"
-          - "UCB EECS 16A/B · Information Devices & Systems": "en/courses/circuits/ucb-ee16ab.md"
-          - "Georgia Tech ECE 2040 · Linear Circuits": "en/courses/circuits/gt-linear-circuits.md"
-          - "MIT 6.101 · Analog Electronics Lab": "en/courses/circuits/mit-6101.md"
-      - "Microelectronics & Analog IC":
-          - "UCLA Razavi · Electronics I & II": "en/courses/analog-ic/ucla-razavi-electronics.md"
-          - "MIT 6.012 · Microelectronic Devices & Circuits": "en/courses/analog-ic/mit-6012.md"
-          - "Caltech Hajimiri · Analog Circuit Design": "en/courses/analog-ic/caltech-hajimiri-analog.md"
-          - "Stanford EE 214B · gm/Id Analog IC Design": "en/courses/analog-ic/stanford-ee214b.md"
-          - "UCB EE 140 / 240B · Analog & Mixed-Signal ICs": "en/courses/analog-ic/ucb-ee140-240.md"
-      - "Digital Logic & Computer Architecture":
-          - "ETHZ DDCA · Digital Design & Computer Architecture": "en/courses/digital-arch/ethz-ddca.md"
-          - "Nand2Tetris · From Nand to Tetris I & II": "en/courses/digital-arch/nand2tetris.md"
-          - "HDLBits · Interactive Verilog Practice": "en/courses/digital-arch/hdlbits.md"
-          - "UCB CS 61C · Computer Architecture": "en/courses/digital-arch/ucb-cs61c.md"
-          - "MIT 6.004 · Computation Structures": "en/courses/digital-arch/mit-6004.md"
-          - "Cornell ECE 4750 · Computer Architecture": "en/courses/digital-arch/cornell-ece4750.md"
-      - "Digital VLSI, FPGA & Open Silicon":
-          - "MIT 6.111 / 6.205 · Digital Systems Lab (FPGA)": "en/courses/vlsi-fpga/mit-6111.md"
-          - "Cornell ECE 5760 · FPGA SoC Design": "en/courses/vlsi-fpga/cornell-ece5760.md"
-          - "MIT 6.375 · Complex Digital Systems": "en/courses/vlsi-fpga/mit-6375.md"
-          - "TinyTapeout & OpenLane · Open RTL-to-GDSII": "en/courses/vlsi-fpga/tinytapeout-openlane.md"
-      - "Embedded & Cyber-Physical Systems":
-          - "Stanford CS 107E · Bare-Metal Computer Systems": "en/courses/embedded/stanford-cs107e.md"
-          - "UT Austin EE 319K · Embedded Systems": "en/courses/embedded/utaustin-ee319k.md"
-          - "UCB EECS 149 · Cyber-Physical Systems": "en/courses/embedded/ucb-eecs149.md"
-      - "Signals, Comms & Information Theory":
-          - "MIT RES.6-007 & UCB EE 120 · Signals & Systems": "en/courses/signals-comms/mit-res6007.md"
-          - "Stanford EE 261 · The Fourier Transform": "en/courses/signals-comms/stanford-ee261.md"
-          - "MIT RES.6-008 & UCB EE 123 · Digital Signal Processing": "en/courses/signals-comms/mit-res6008-ee123.md"
-          - "MIT 6.02 & 6.450 · Digital Communications": "en/courses/signals-comms/mit-602-6450.md"
-          - "MacKay & MIT 6.050J · Information Theory": "en/courses/signals-comms/mackay-itila.md"
-      - "Control Systems & Robotics":
-          - "Control Bootcamp & MIT 6.302 · Feedback Control": "en/courses/control-robotics/brunton-control-6302.md"
-          - "MIT 6.832 · Underactuated Robotics": "en/courses/control-robotics/mit-6832.md"
-          - "ETHZ AMR & ROS 2 · Autonomous Mobile Robots": "en/courses/control-robotics/ethz-amr-ros2.md"
-      - "Electromagnetics, RF & Power Electronics":
-          - "MIT 6.013 · Electromagnetics and Applications": "en/courses/em-rf-power/mit-6013.md"
-          - "UCLA Razavi RF & PySDR · RF IC & Software Radio": "en/courses/em-rf-power/razavi-rf-pysdr.md"
-          - "CU Boulder ECEN 5797 · Power Electronics": "en/courses/em-rf-power/cuboulder-power-electronics.md"
+  - "前言": "index.md"
+  - "如何使用本书": "guide.md"
+  - "EE 学习规划与路线图": "roadmap.md"
+  - "必学工具与开源芯片栈":
+      - "tools/index.md"
+      - "WSL2、容器环境与 Git/Makefile 工作流": "tools/env-git-makefile.md"
+      - "SPICE 电路仿真进阶与收敛排障": "tools/spice-simulation.md"
+      - "开源模拟 IC 全流程 (SKY130 + xschem)": "tools/analog-spice-sky130.md"
+      - "数字 RTL 极速仿真与 Cocotb 敏捷验证": "tools/digital-verilator-cocotb.md"
+      - "硬件形式化验证 (SymbiYosys + SVA)": "tools/formal-symbiyosys.md"
+      - "开源数字 ASIC 后端与百元流片": "tools/digital-rtl-openroad.md"
+      - "FPGA 选型、脚本化与开源工具链": "tools/fpga-toolchains.md"
+      - "KiCad 多层板设计与 SMT 打样全流程": "tools/pcb-bench-embedded.md"
+      - "芯片 Datasheet 拆解与 BOM 元器件选型": "tools/datasheet-bom.md"
+      - "百元桌面实验室与仪器实测排障": "tools/bench-debugging.md"
+      - "开源电磁场、射频与磁路仿真 (openEMS/FEMM)": "tools/open-em-rf-femm.md"
+      - "科学计算、软件无线电与机器人仿真栈": "tools/scientific-sdr-robotics.md"
+      - "EE 文献检索与 LaTeX/CircuiTikZ 论文绘图": "tools/research-latex-circuitikz.md"
+  - "好书推荐": "books.md"
+  - "数学与物理基石":
+      - "courses/math-physics/index.md"
+      - "MIT 18.06 · 线性代数": "courses/math-physics/mit-1806.md"
+      - "MIT 18.02 · 多元微积分与矢量场论": "courses/math-physics/mit-1802.md"
+      - "MIT 18.03 · 常微分方程与系统响应": "courses/math-physics/mit-1803.md"
+      - "MIT 6.041 · 概率系统分析与随机推断": "courses/math-physics/mit-6041.md"
+      - "Stanford EE 364A · 凸优化理论与应用": "courses/math-physics/stanford-ee364a.md"
+      - "MIT 8.02 · 电磁学物理基础": "courses/math-physics/mit-802.md"
+  - "半导体物理、光电子与微纳器件":
+      - "courses/semiconductor-photonics/index.md"
+      - "Purdue ECE 606 · 半导体固体物理基石": "courses/semiconductor-photonics/purdue-ece606-nanohub.md"
+      - "MIT 6.728 · 工程应用量子物理": "courses/semiconductor-photonics/mit-6728-quantum.md"
+      - "UCB EE 130 · 现代集成电路器件物理": "courses/semiconductor-photonics/ucb-ee130-devices.md"
+      - "UBC Phot1x · 硅基光电子集成电路": "courses/semiconductor-photonics/ubc-siepic-photonics.md"
+      - "MIT 6.777J · 微机电系统 (MEMS) 与传感器": "courses/semiconductor-photonics/mit-mems-sensors.md"
+  - "电路理论与模拟电子入门":
+      - "courses/circuits/index.md"
+      - "MIT 6.002 · 电路与电子学导论": "courses/circuits/mit-6002.md"
+      - "UCB EECS 16A/B · 信息设备与系统设计": "courses/circuits/ucb-ee16ab.md"
+      - "Georgia Tech ECE 2040 · 线性电路分析": "courses/circuits/gt-linear-circuits.md"
+      - "MIT 6.101 · 模拟电子实验": "courses/circuits/mit-6101.md"
+      - "TI Precision Labs · 精密运放工程实战": "courses/circuits/ti-precision-labs-opamps.md"
+  - "模拟集成电路核心":
+      - "courses/analog-ic/index.md"
+      - "UCLA Razavi · 微电子学 I & II": "courses/analog-ic/ucla-razavi-electronics.md"
+      - "MIT 6.012 · 微电子器件与电路": "courses/analog-ic/mit-6012.md"
+      - "Caltech Hajimiri · 模拟电路物理与网络直觉": "courses/analog-ic/caltech-hajimiri-analog.md"
+      - "Stanford EE 214B · gm/Id 现代模拟 IC 设计": "courses/analog-ic/stanford-ee214b.md"
+      - "UCB EE 140 / 240B · 高级模拟集成电路": "courses/analog-ic/ucb-ee140-240.md"
+  - "混合信号进阶：ADC、PLL 与 PMIC":
+      - "courses/mixed-signal-ic/index.md"
+      - "Stanford EE 315 · 数据转换器 (ADC/DAC)": "courses/mixed-signal-ic/stanford-ee315-adc.md"
+      - "Schreier & Temes · Delta-Sigma 过采样转换器": "courses/mixed-signal-ic/delsig-oversampling-adc.md"
+      - "Razavi / UCB · 锁相环 (PLL) 与频率综合器": "courses/mixed-signal-ic/razavi-alon-pll.md"
+      - "TAMU ECEN 720 · 高速有线接口 (SerDes)": "courses/mixed-signal-ic/tamu-palermo-serdes.md"
+      - "TAMU / Rincón-Mora · 电源管理芯片 (LDO/DC-DC)": "courses/mixed-signal-ic/tamu-pmic-ldo-dcdc.md"
+  - "数字逻辑与计算机体系结构":
+      - "courses/digital-arch/index.md"
+      - "ETHZ DDCA · 数字设计与计算机体系结构": "courses/digital-arch/ethz-ddca.md"
+      - "Nand2Tetris · 从与非门构建现代计算机": "courses/digital-arch/nand2tetris.md"
+      - "HDLBits · Verilog RTL 在线实战": "courses/digital-arch/hdlbits.md"
+      - "UCB CS 61C · 计算机体系结构核心思想": "courses/digital-arch/ucb-cs61c.md"
+      - "MIT 6.004 · 计算结构": "courses/digital-arch/mit-6004.md"
+      - "Cornell ECE 4750 · 处理器微架构与多核验证": "courses/digital-arch/cornell-ece4750.md"
+      - "ETHZ Mutlu · 高级体系结构与内存系统": "courses/digital-arch/ethz-ca-mutlu.md"
+  - "现代敏捷造芯、FPGA 与开源流片":
+      - "courses/vlsi-fpga/index.md"
+      - "一生一芯 (YSYX) & NVBoard · 全栈 RISC-V 造芯": "courses/vlsi-fpga/ysyx-oscpu.md"
+      - "UCB Chisel & Chipyard · 敏捷芯片开发": "courses/vlsi-fpga/ucb-chisel-chipyard.md"
+      - "learn-fpga (FemtoRV) · 开源 FPGA 从零造核": "courses/vlsi-fpga/brunolevy-learn-fpga.md"
+      - "MIT 6.111 / 6.205 · FPGA 数字系统实验": "courses/vlsi-fpga/mit-6111.md"
+      - "Cornell ECE 5760 · FPGA 片上系统硬件加速": "courses/vlsi-fpga/cornell-ece5760.md"
+      - "MIT 6.375 · 构造式体系结构与 Bluespec": "courses/vlsi-fpga/mit-6375.md"
+      - "TinyTapeout & LibreLane · 开源 RTL-to-GDSII": "courses/vlsi-fpga/tinytapeout-openlane.md"
+  - "EDA 算法、形式化验证与硬件安全":
+      - "courses/eda-verification/index.md"
+      - "Rutenbar VLSI CAD · 从逻辑综合到布局布线": "courses/eda-verification/rutenbar-vlsi-cad.md"
+      - "UCSD CSE 241A · 静态时序分析与物理设计": "courses/eda-verification/ucsd-sta-physical-design.md"
+      - "ZipCPU Formal · SystemVerilog 形式化验证": "courses/eda-verification/zipcpu-formal-verification.md"
+      - "ChipWhisperer · 硬件安全与侧信道分析": "courses/eda-verification/hardware-security-chipwhisperer.md"
+      - "模拟电路自动化综合 · 凸优化与贝叶斯寻优": "courses/eda-verification/analog-eda-sizing-automation.md"
+  - "软硬协同：底层系统、并行与 AI 加速":
+      - "courses/hw-sw-codesign/index.md"
+      - "CMU 15-213 (CS:APP) · 深入理解计算机系统": "courses/hw-sw-codesign/cmu-15213-csapp.md"
+      - "MIT 6.1810 (xv6-riscv) · 操作系统内核工程": "courses/hw-sw-codesign/mit-61810-xv6.md"
+      - "Stanford CS 149 · 多核 SIMD 与 GPU 并行架构": "courses/hw-sw-codesign/stanford-cs149-parallel.md"
+      - "MIT 6.5940 · TinyML 与高效深度学习计算": "courses/hw-sw-codesign/mit-65940-tinyml.md"
+      - "Gemmini & MLC · 脉动阵列加速器与算子编译": "courses/hw-sw-codesign/ai-accelerator-gemmini-mlc.md"
+  - "嵌入式系统、RTOS 与 Linux 驱动":
+      - "courses/embedded/index.md"
+      - "Stanford CS 107E · 裸机树莓派系统构建": "courses/embedded/stanford-cs107e.md"
+      - "UT Austin ECE 319K · ARM Cortex-M 接口实战": "courses/embedded/utaustin-ee319k.md"
+      - "Miro Samek · 现代嵌入式固件与层次状态机": "courses/embedded/quantumleaps-modern-embedded.md"
+      - "FreeRTOS & Zephyr · 实时操作系统内核实战": "courses/embedded/freertos-zephyr-rtos.md"
+      - "UCB EECS 149 · 嵌入式与信息物理系统": "courses/embedded/ucb-eecs149.md"
+      - "Bootlin · 嵌入式 Linux 构建与内核设备驱动": "courses/embedded/bootlin-embedded-linux.md"
+  - "高速硬件工程、信号完整性与 EMC":
+      - "courses/pcb-highspeed-hw/index.md"
+      - "Phil's Lab · KiCad 混合信号四层板实战": "courses/pcb-highspeed-hw/philslab-kicad-stm32.md"
+      - "Bogatin & Feranec · 信号/电源完整性 (SI/PI)": "courses/pcb-highspeed-hw/bogatin-feranec-sipi.md"
+      - "Ott EMC · 硬件电磁兼容、接地与 ESD 防护": "courses/pcb-highspeed-hw/emc-grounding-esd.md"
+      - "ADI AFE · 精密微弱信号调理与高分辨率采集": "courses/pcb-highspeed-hw/precision-afe-daq.md"
+  - "信号处理、统计推断与雷达成像":
+      - "courses/signals-dsp/index.md"
+      - "MIT RES.6-007 & UCB EE 120 · 信号与系统": "courses/signals-dsp/mit-res6007.md"
+      - "Stanford EE 261 · 傅里叶变换及其应用": "courses/signals-dsp/stanford-ee261.md"
+      - "MIT RES.6-008 & UCB EE 123 · 数字信号处理": "courses/signals-dsp/mit-res6008-ee123.md"
+      - "MIT 6.011 · 统计信号处理、维纳与卡尔曼滤波": "courses/signals-dsp/mit-6011-stat-dsp.md"
+      - "TI mmWave · 阵列信号处理与 FMCW 雷达 DSP": "courses/signals-dsp/fmcw-radar-array-dsp.md"
+      - "Stanford / UCB · 医学成像 k 空间与稀疏重建": "courses/signals-dsp/medical-imaging-mri-dsp.md"
+  - "现代通信、无线 MIMO 与网络协议":
+      - "courses/communications-wireless/index.md"
+      - "MIT 6.02 & 6.450 · 数字通信原理": "courses/communications-wireless/mit-602-6450.md"
+      - "MacKay & MIT 6.050J · 信息论与信道编码": "courses/communications-wireless/mackay-itila.md"
+      - "UMD PySDR · 软件定义无线电与同步实战": "courses/communications-wireless/pysdr-lichtman.md"
+      - "Tse & Viswanath · 无线通信多径衰落与 OFDM": "courses/communications-wireless/tse-wireless-ofdm.md"
+      - "Björnson · 多天线通信与 Massive MIMO": "courses/communications-wireless/bjornson-massive-mimo.md"
+      - "Stanford CS 144 · 计算机网络与 C++ TCP 协议栈": "courses/communications-wireless/stanford-cs144-networking.md"
+  - "控制理论、最优控制与轨迹规划":
+      - "courses/control-systems/index.md"
+      - "Brian Douglas & MIT 6.302 · 经典频域反馈控制": "courses/control-systems/douglas-mit-6302.md"
+      - "Steve Brunton · 现代状态空间控制与 LQR/LQG": "courses/control-systems/brunton-control-bootcamp.md"
+      - "Stanford EE 263 · 线性动力系统与状态估计": "courses/control-systems/stanford-ee263-lds.md"
+      - "CMU 16-745 · 最优控制、轨迹优化与 MPC": "courses/control-systems/cmu-16745-optimal-control.md"
+      - "MIT 6.832 · 欠驱动机器人学 (Drake 实战)": "courses/control-systems/mit-6832-underactuated.md"
+      - "MIT 2.152 · 非线性控制、李雅普诺夫与滑模控制": "courses/control-systems/mit-2152-nonlinear-control.md"
+  - "机器人运动学、SLAM 感知与电机 FOC":
+      - "courses/robotics-perception/index.md"
+      - "Northwestern ME 449 · 现代机器人学与旋量运动学": "courses/robotics-perception/lynch-modern-robotics.md"
+      - "ETHZ AMR & ROS 2 · 自主移动机器人导航全栈": "courses/robotics-perception/ethz-amr-ros2.md"
+      - "Cyrill Stachniss · 激光/视觉里程计与图优化 SLAM": "courses/robotics-perception/stachniss-slam.md"
+      - "UPenn MEAM 620 · 四旋翼动力学与几何飞控": "courses/robotics-perception/upenn-quadrotor-autonomy.md"
+      - "PMSM/BLDC FOC · 电机磁场定向矢量控制实战": "courses/robotics-perception/foc-motor-control.md"
+  - "电磁场、微波射频与天线工程":
+      - "courses/em-rf-antennas/index.md"
+      - "MIT 6.013 · 电磁场与波工程应用": "courses/em-rf-antennas/mit-6013.md"
+      - "Pozar & scikit-rf · 微波工程、史密斯圆图与匹配": "courses/em-rf-antennas/pozar-microwave-skrf.md"
+      - "UCLA Razavi · 射频微电子芯片设计 (RFIC)": "courses/em-rf-antennas/ucla-razavi-rfic.md"
+      - "Balanis & openEMS · 天线理论、相控阵与全波仿真": "courses/em-rf-antennas/antenna-openems.md"
+      - "Schneider CEM · 计算电磁学 FDTD 与矩量法手写": "courses/em-rf-antennas/cem-fdtd-mom.md"
+      - "高速光通信与毫米波前端 · TIA 与硅基毫米波导论": "courses/em-rf-antennas/optical-mmwave-frontends.md"
+  - "电力电子、宽禁带变换器与电力系统":
+      - "courses/power-energy/index.md"
+      - "CU Boulder ECEN 5797 · 电力电子与开关电源基础": "courses/power-energy/cuboulder-ecen5797.md"
+      - "CU Boulder ECEN 5807 · 谐振软开关 (LLC) 与 SiC/GaN": "courses/power-energy/cuboulder-resonant-wbg.md"
+      - "CU Boulder ECEN 5817 · 数字电源建模与离散控制": "courses/power-energy/digital-power-control.md"
+      - "MIT 6.685 · 电机学、机电能量转换与 FEMM 磁路": "courses/power-energy/mit-6685-electric-machines.md"
+      - "并网逆变器控制 · 锁相环 (SOGI-PLL) 与 LCL 阻尼": "courses/power-energy/grid-inverter-pll.md"
+      - "现代电力系统 · 潮流计算与最优潮流 (pandapower)": "courses/power-energy/power-systems-pandapower.md"
+  - "后记与共建指南": "postscript.md"

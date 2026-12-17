@@ -1,0 +1,18 @@
+{% extends "main.html" %}
+{% block content %}
+  {% if config.theme.language == "en" %}
+    <h1>404 — Signal Lost (High-Impedance Node)</h1>
+    <p>The page you requested does not exist or has been moved during the 17-chapter curriculum reorganization.</p>
+    <ul>
+      <li>Use the top search bar (<code>/</code> or <code>S</code>) to jump directly to any course code (e.g., <code>6.002</code>, <code>CS 61C</code>, <code>EE 214B</code>, <code>SKY130</code>).</li>
+      <li>Return to the <a href="{{ '' | url }}">Foreword</a> or browse the <a href="{{ 'roadmap/' | url }}">EE Learning Roadmap</a>.</li>
+    </ul>
+  {% else %}
+    <h1>404 — 节点悬空（High-Z 未连接）</h1>
+    <p>你访问的页面不存在，或在 17 章节体系重构后已迁移至新的专题目录。</p>
+    <ul>
+      <li>建议直接使用顶部搜索框（按 <code>/</code> 或 <code>S</code> 键）输入课程号或工具名（如 <code>6.002</code>、<code>CS 61C</code>、<code>EE 214B</code>、<code>一生一芯</code>、<code>SKY130</code>）。</li>
+      <li>返回 <a href="{{ '' | url }}">前言首页</a> 或查看 <a href="{{ 'roadmap/' | url }}">EE 全景学习路线图</a>。</li>
+    </ul>
+  {% endif %}
+{% endblock %}

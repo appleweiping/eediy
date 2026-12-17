@@ -1,40 +1,43 @@
-# EEDIY · 电子与计算机工程自学指南 (Electrical & Computer Engineering Self-Learning Guide)
+<p align="center">
+  <img src="overrides/assets/images/eediy-hero.svg" alt="EEDIY Banner" width="760">
+</p>
 
-**在线阅读 / Read Online:** [https://appleweiping.github.io/eediy/](https://appleweiping.github.io/eediy/)
+<h1 align="center">EEDIY · 电子与计算机工程自学指南 (ECE Self-Learning Guide)</h1>
 
-受北大 [CS自学指南 (csdiy.wiki)](https://csdiy.wiki/) 启发，**EEDIY** 是一份纯手写、无八股套话的中英双语**电子与计算机工程（EE / ECE）自学指南**。
+<p align="center">
+  <a href="https://appleweiping.github.io/eediy/"><strong>📖 在线阅读 (简体中文)</strong></a> ·
+  <a href="https://appleweiping.github.io/eediy/en/"><strong>🌐 Read Online (English)</strong></a> ·
+  <a href="https://appleweiping.github.io/eediy/roadmap/"><strong>🧭 学习路线图 (Roadmap)</strong></a> ·
+  <a href="CONTRIBUTING.md"><strong>🤝 参与共建 (Contributing)</strong></a>
+</p>
 
-长期以来，很多同学觉得 CS 可以靠一台笔记本自学，而 EE 必须依赖昂贵的高校实验室和商业 EDA License（Cadence Virtuoso、Synopsys VCS/Design Compiler、万元示波器与频谱仪）。但随着 **SkyWater SKY130 开源工艺库、`xschem` + `ngspice`、`Verilator` + `Yosys` + `OpenROAD`（以及 TinyTapeout 开源流片）、`KiCad`、`GNU Radio`/RTL-SDR、`ROS 2`/Drake** 的成熟，个人学习者已经完全可以在一台普通电脑（配合百元级桌面测量工具）上，从拉扎维模拟 CMOS 放大器仿真一路做到 RTL-to-GDSII 数字芯片流片与闭环机器人控制。
+---
 
-## 收录原则 / Selection Criteria
+**EEDIY** 是一本面向**电子工程与计算机工程（Electrical & Computer Engineering, EE / ECE）**的中英双语开源自学指南，定位与体量直接对标计算机领域的 [CS自学指南 (`csdiy.wiki`)](https://csdiy.wiki/)，并针对硬件与芯片学科长期存在的“商业软件封锁、实验脱离个人电脑”痛点给出了全套开源工具链与桌面实验平替方案。
 
-1. **拒绝“无公开材料”的目录凑数**：只精选 **38 门**真正公开了完整讲义或授课视频、且自学者能够独立跑通作业/仿真/实验的世界顶尖高校神课（MIT、Stanford、UC Berkeley、ETH Zurich、Caltech、UCLA、Cornell、CU Boulder、Cambridge 等）。
-2. **专属开源 EDA 与桌面实验替代方案**：每门课都明确标注可替代商业闭源软件的开源仿真与工具链（例如用 `xschem + ngspice + SKY130` 跑通 `gm/Id` 现代模拟 IC 设计，用 `Verilator + OpenROAD` 跑通数字系统与芯片后端），并附带部分课程的实测开源实验代码仓库。
-3. **中英双语同构**：完整提供中文版（`/`）与英文版（`/en/`），纯 Markdown 维护，无 JSON 模板机器拼接。
+### 核心规模与架构 (What's Inside)
 
-## 涵盖板块 / Tracks
+- **17 个核心专业章节 + 章节横向选课导读**：完整覆盖数学物理基石、半导体器件与硅基光电/MEMS、电路与模拟电子、模拟 IC（`gm/Id`）、混合信号 IC（ADC / Delta-Sigma / PLL / SerDes / PMIC）、数字逻辑与计算机体系结构、现代敏捷造芯（一生一芯 YSYX / Chisel & Chipyard / FPGA / TinyTapeout）、EDA 算法与形式化验证及硬件安全、软硬协同与并行/AI 芯片加速、嵌入式 RTOS 与 Linux 内核驱动、高速 PCB 信号完整性（SI/PI）与 EMC、信号处理与统计/雷达成像、数字通信与无线 Massive MIMO、经典/现代/最优控制（MPC）与欠驱动机器人、机器人运动学/SLAM 与电机 FOC 矢量控制、电磁微波射频芯片（RFIC）与天线仿真、电力电子宽禁带（SiC/GaN）与现代电力系统。
+- **95 门严选公开名校与开源硬件课程**：坚持不收录无讲义无实验的“空壳课”，每门课均配备先修关系、核心工程难点剖析、开源仿真/硬件复现指南、防失联归档入口与开源参考仓库。
+- **14 篇 EE 必学工具与科研工程栈指南**：涵盖 WSL2/容器与 Makefile 硬件工作流、`ngspice`/`LTspice` 收敛排障、`SkyWater SKY130` 开源模拟 IC、`Verilator + Cocotb` Python 敏捷验证、`SymbiYosys` 形式化验证、`Yosys + OpenROAD` 数字流片、FPGA 工具链、`KiCad` 四层板与嘉立创 SMT、芯片 Datasheet 十分钟拆解与 BOM 选型、桌面示波器/逻辑分析仪/`NanoVNA` 实测排障、`openEMS`/`scikit-rf`/`FEMM` 开源多物理场仿真、以及 EE 顶会顶刊检索与 `LaTeX + CircuiTikZ + WaveDrom` 论文绘图。
+- **双语物理隔离独立构建（总计 262 页手写文档）**：中文站（`/`）与英文站（`/en/`）拥有独立搜索索引、独立导航与底部翻页，同时支持任意页面右上角一键同页中英切换。
 
-- **必学工具与开源芯片栈**：`LTspice` / `xschem` + `ngspice` + `SKY130` 模拟 IC 流、`SystemVerilog` + `Verilator` + `OpenROAD` 数字流片流、`KiCad` PCB 与百元桌面仪器、`Python` / `GNU Radio` / `ROS 2`
-- **数学与物理基石**：MIT 18.06、MIT 18.03、MIT 6.041、Stanford EE 364A、MIT 8.02
-- **电路与电子学入门**：MIT 6.002、UCB EECS 16A/B、Georgia Tech ECE 2040、MIT 6.101
-- **微电子与模拟集成电路**：UCLA Razavi Electronics I/II、MIT 6.012、Caltech Hajimiri Analog Design、Stanford EE 214B (`gm/Id`)、UCB EE 140/240B
-- **数字逻辑与计算机体系结构**：ETHZ DDCA、Nand2Tetris、HDLBits、UCB CS 61C、MIT 6.004、Cornell ECE 4750
-- **数字 VLSI、FPGA 与开源流片**：MIT 6.111/6.205、Cornell ECE 5760、MIT 6.375、TinyTapeout & OpenLane
-- **嵌入式与信息物理系统**：Stanford CS 107E、UT Austin EE 319K、UCB EECS 149
-- **信号、通信与信息论**：MIT RES.6-007 & UCB EE 120、Stanford EE 261、MIT RES.6-008 & UCB EE 123、MIT 6.02/6.450、MacKay & MIT 6.050J
-- **控制理论与机器人**：Control Bootcamp & MIT 6.302、MIT 6.832 Underactuated Robotics、ETHZ AMR & ROS 2
-- **电磁、射频与电力电子**：MIT 6.013、UCLA Razavi RF & PySDR、CU Boulder ECEN 5797 Power Electronics
-
-## 本地构建与预览 / Local Preview
+### 本地预览与严格校验 (Local Development)
 
 ```bash
-pip install -r requirements.txt
-python -m mkdocs serve
-# 严格生产构建与质量测试
+python -m pip install --require-hashes -r requirements.lock
+
+# 构建中英双站点（开启 --strict 零警告检查）
+python -m mkdocs build --config-file mkdocs.yml --strict --site-dir site
+python -m mkdocs build --config-file mkdocs.en.yml --strict --site-dir site/en
+
+# 运行双语对偶性、文风去浮夸化与内容完整性测试
 python -m pytest -q
-python -m mkdocs build --strict --site-dir site
+
+# 本地热重载预览中文站或英文站
+python -m mkdocs serve --config-file mkdocs.yml
 ```
 
-## 许可 / License
+### 许可协议 (License)
 
-仓库配置与构建校验脚本采用 [MIT License](LICENSE)；原创课程评述与路线文档采用 [CC BY 4.0](CONTENT_LICENSE.md)。
+文本内容采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可，配置、测试与页面内嵌代码示例采用 [MIT License](LICENSE)。

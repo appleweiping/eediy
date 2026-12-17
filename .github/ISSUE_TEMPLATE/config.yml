@@ -1,2 +1,5 @@
-blank_issues_enabled: false
-contact_links: []
+blank_issues_enabled: true
+contact_links:
+  - name: "💬 课程学习交流与实验踩坑讨论 / GitHub Discussions"
+    url: https://github.com/appleweiping/eediy/discussions
+    about: "在 Discussions 中交流选课路线、电路/RTL 调试心得与开源流片经验"
